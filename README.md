@@ -56,11 +56,3 @@ Requirements: NetBeans IDE 8.2, JDK 8 and GlassFish 4.1.1.
 5. Open `database/fypshowcase.sql`, select that connection in the toolbar above the editor, and click **Run SQL**.
 6. Right-click the project's **Libraries > Add Library > Java DB Driver** (skip if it is already listed).
 7. Press **F6**.
-
-## Working together
-
-- Pull before you start: **Team > Remote > Pull**.
-- Work on your own branch: **Team > Branch/Tag > Create Branch**.
-- Put your code in your own files (your servlet, DAO and JSP) under `src/java/com/fypshowcase` and `web/WEB-INF`.
-- Use `DBConnection.getConnection()` for the database.
-- Shared files (`style.css`, `header.jspf`, `web.xml`, the SQL script): tell the group before changing them.
