@@ -47,4 +47,31 @@ public class Project {
     public void setViewCount(int viewCount) {
         this.viewCount = viewCount;
     }
+    
+    //kz tambah yang ni
+    private String fullName;
+    private double finalScore;
+    private String status;
+    
+    public String getFullName(){
+        return fullName;
+    }
+    public void setFullName(String fullName){
+        this.fullName = fullName;
+    }
+    
+    public double getFinalScore(){
+        return finalScore;
+    }
+    public void setFinalScore(double finalScore){
+        this.finalScore = finalScore;
+    }
+    
+    public String getStatus(){
+        return status;
+    }
+    public void setStatus(String status){
+        this.status = status;
+    }
+    
 }

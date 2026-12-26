@@ -5,6 +5,7 @@
 --%>
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html>
     <head>
@@ -163,74 +164,29 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <!-- Row 1 (Sample Data) -->
-                    <tr>
-                        <td>Smart Attendance System</td>
-                        <td>Ahmad Faiz</td>
-                        <td>80.0</td>
-                        <td>
-                            <form id="form-1" action="${pageContext.request.contextPath}/admin/publication" method="post">
-                                <input type="hidden" name="projectId" value="1">
-                                <select name="status" class="status-select">
-                                    <option value="PENDING">PENDING</option>
-                                    <option value="PUBLISHED" selected>PUBLISHED</option>
-                                    <option value="HIDDEN">HIDDEN</option>
-                                </select>
-                            </form>
-                        </td>
-                        <td>
-                            <div class="action-group">
-                                <button type="submit" form="form-1" name="action" value="update" class="btn">Update</button>
-                                <button type="submit" form="form-1" name="action" value="delete" class="btn" onclick="return confirm('Are you sure you want to delete this project?');">Delete</button>
-                            </div>
-                        </td>
-                    </tr>
-
-                    <!-- Row 2 (Sample Data) -->
-                    <tr>
-                        <td>Campus Chatbot</td>
-                        <td>Nur Aisyah</td>
-                        <td>85.5</td>
-                        <td>
-                            <form id="form-2" action="${pageContext.request.contextPath}/admin/publication" method="post">
-                                <input type="hidden" name="projectId" value="2">
-                                <select name="status" class="status-select">
-                                    <option value="PENDING" selected>PENDING</option>
-                                    <option value="PUBLISHED">PUBLISHED</option>
-                                    <option value="HIDDEN">HIDDEN</option>
-                                </select>
-                            </form>
-                        </td>
-                        <td>
-                            <div class="action-group">
-                                <button type="submit" form="form-2" name="action" value="update" class="btn">Update</button>
-                                <button type="submit" form="form-2" name="action" value="delete" class="btn" onclick="return confirm('Are you sure you want to delete this project?');">Delete</button>
-                            </div>
-                        </td>
-                    </tr>
-
-                    <!-- Row 3 (Sample Data) -->
-                    <tr>
-                        <td>Halal Food Finder</td>
-                        <td>Wei Jie</td>
-                        <td>72.0</td>
-                        <td>
-                            <form id="form-3" action="${pageContext.request.contextPath}/admin/publication" method="post">
-                                <input type="hidden" name="projectId" value="3">
-                                <select name="status" class="status-select">
-                                    <option value="PENDING" selected>PENDING</option>
-                                    <option value="PUBLISHED">PUBLISHED</option>
-                                    <option value="HIDDEN">HIDDEN</option>
-                                </select>
-                            </form>
-                        </td>
-                        <td>
-                            <div class="action-group">
-                                <button type="submit" form="form-3" name="action" value="update" class="btn">Update</button>
-                                <button type="submit" form="form-3" name="action" value="delete" class="btn" onclick="return confirm('Are you sure you want to delete this project?');">Delete</button>
-                            </div>
-                        </td>
-                    </tr>
+                    <c:forEach var="p" items="${projects}">
+                        <tr>
+                            <td>${p.title}</td>
+                            <td>${p.fullName}</td>
+                            <td>${p.finalScore}</td>
+                            <td>
+                                <form id="form-${p.projectId}" action="${pageContext.request.contextPath}/admin/publication" method="post">
+                                    <input type="hidden" name="projectId" value="${p.projectId}">
+                                    <select name="status" class="status-select">
+                                        <option value="PENDING" ${p.status == 'PENDING' ? 'selected' : ''}>PENDING</option>
+                                        <option value="PUBLISHED" ${p.status == 'PUBLISHED' ? 'selected' : ''}>PUBLISHED</option>
+                                        <option value="HIDDEN" ${p.status == 'HIDDEN' ? 'selected' : ''}>HIDDEN</option>
+                                    </select>
+                                </form>
+                            </td>
+                            <td>
+                                <div class="action-group">
+                                    <button type="submit" form="form-${p.projectId}" name="action" value="update" class="btn">Update</button>
+                                    <button type="submit" form="form-${p.projectId}" name="action" value="delete" class="btn" onclick="return confirm('Are you sure you want to delete this project?');">Delete</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </c:forEach>
                 </tbody>
             </table>
         </div>

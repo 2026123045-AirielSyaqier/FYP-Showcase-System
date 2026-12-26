@@ -5,12 +5,18 @@
  */
 package com.fypshowcase.servlet;
 
+import com.fypshowcase.model.Project;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -62,6 +68,36 @@ public class PublicationServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        String sql = "SELECT p.project_id, p.title, u.full_name, g.final_score, p.status " + "FROM project p " + "JOIN app_user u ON p.student_id = u.user_id " + "LEFT JOIN grade g ON p.project_id = g.project_id";
+        
+        
+        ArrayList<Project> projectList = new ArrayList<>();
+                    try {
+                        Connection conn = DriverManager.getConnection("jdbc:derby://localhost:1527/fypshowcase", "app", "app");
+                        PreparedStatement ps = conn.prepareStatement(sql);
+                        ResultSet rs = ps.executeQuery();
+                        
+                        while (rs.next()){
+                            int id = rs.getInt("project_id");
+                            String title = rs.getString("title");
+                            String fullName = rs.getString("full_name");
+                            Double finalScore = rs.getDouble("final_score");
+                            String status = rs.getString("status");
+                            
+                            Project p = new Project();
+                            
+                            p.setProjectId(rs.getInt("project_id"));
+                            p.setTitle(rs.getString("title"));
+                            p.setFullName(rs.getString("full_name"));
+                            p.setFinalScore(rs.getDouble("final_score"));
+                            p.setStatus(rs.getString("status"));
+                            projectList.add(p);
+                            
+                        }
+                    } catch (SQLException ex) {
+                        Logger.getLogger(PublicationServlet.class.getName()).log(Level.SEVERE, null, ex);
+                    }
+        request.setAttribute("projects", projectList);
         request.getRequestDispatcher("/WEB-INF/admins/publication.jsp").forward(request, response);
     }
     /**
@@ -79,6 +115,28 @@ public class PublicationServlet extends HttpServlet {
                 String projectId = request.getParameter("projectId");
                 String status = request.getParameter("status");
                 
+                
+                //if action = "update", detect the projectId and status
+                if ("update".equals(action)){
+                    int id = Integer.parseInt(projectId);
+                    
+                    //connect to derby
+                    String sql = "UPDATE PROJECT SET status = ? WHERE project_id = ?";
+                    try {
+                        Connection conn = DriverManager.getConnection("jdbc:derby://localhost:1527/fypshowcase", "app", "app");
+                        PreparedStatement ps = conn.prepareStatement(sql);
+                        
+                        ps.setString(1, status);
+                        ps.setInt(2, id);
+                        ps.executeUpdate();
+                    } catch (SQLException ex) {
+                        Logger.getLogger(PublicationServlet.class.getName()).log(Level.SEVERE, null, ex);
+                    }
+                    
+                }
+                
+                
+                // testing database connection on console
                 System.out.println("Action: " + action + " | Project ID: " + projectId + " | Status: " + status);
                 
                 response.sendRedirect(request.getContextPath() + "/admin/publication");
