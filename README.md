@@ -35,7 +35,7 @@ Each project is marked on three criteria: a working prototype (40%), the report 
 | Home page, gallery, search and filter | Done |
 | Login and student portfolio | Not added yet |
 | Project detail and lecturer grading | Not added yet |
-| Admin publication status and project deletion | Not added yet |
+| Admin publication status and project deletion | (admin/publication) added update function for current data in the database |
 | Dashboard | Not added yet |
 
 The Login and View buttons show "404 Not Found" until those modules are added. The home and gallery pages already link to these addresses, so use them:
