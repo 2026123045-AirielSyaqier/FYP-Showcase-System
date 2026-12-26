@@ -1,0 +1,81 @@
+package com.fypshowcase.dao;
+
+import com.fypshowcase.model.Project;
+import com.fypshowcase.util.DBConnection;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+public class PortfolioDAO {
+
+    public Map<Integer, String> findDomains() throws SQLException {
+        String sql = "SELECT domain_id, domain_name FROM tech_domain ORDER BY domain_id";
+        try (Connection con = DBConnection.getConnection();
+                PreparedStatement ps = con.prepareStatement(sql);
+                ResultSet rs = ps.executeQuery()) {
+            Map<Integer, String> domains = new LinkedHashMap<>();
+            while (rs.next()) {
+                domains.put(rs.getInt(1), rs.getString(2));
+            }
+            return domains;
+        }
+    }
+
+    public List<Project> findByStudent(int studentId) throws SQLException {
+        String sql = "SELECT p.project_id, p.title, p.status, d.domain_name "
+                + "FROM project p JOIN tech_domain d ON p.domain_id = d.domain_id "
+                + "WHERE p.student_id = ? ORDER BY p.project_id";
+        try (Connection con = DBConnection.getConnection();
+                PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, studentId);
+            try (ResultSet rs = ps.executeQuery()) {
+                List<Project> projects = new ArrayList<>();
+                while (rs.next()) {
+                    Project p = new Project();
+                    p.setProjectId(rs.getInt("project_id"));
+                    p.setTitle(rs.getString("title"));
+                    p.setStatus(rs.getString("status"));
+                    p.setDomainName(rs.getString("domain_name"));
+                    projects.add(p);
+                }
+                return projects;
+            }
+        }
+    }
+
+    public int create(int studentId, int domainId, String title, String description,
+            String demoUrl, String githubUrl) throws SQLException {
+        String sql = "INSERT INTO project (student_id, domain_id, title, description, demo_url, github_url) "
+                + "VALUES (?, ?, ?, ?, ?, ?)";
+        try (Connection con = DBConnection.getConnection();
+                PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            ps.setInt(1, studentId);
+            ps.setInt(2, domainId);
+            ps.setString(3, title);
+            ps.setString(4, description);
+            ps.setString(5, demoUrl);
+            ps.setString(6, githubUrl);
+            ps.executeUpdate();
+            try (ResultSet keys = ps.getGeneratedKeys()) {
+                keys.next();
+                return keys.getInt(1);
+            }
+        }
+    }
+
+    public boolean deletePending(int projectId, int studentId) throws SQLException {
+        String sql = "DELETE FROM project WHERE project_id = ? AND student_id = ? AND status = 'PENDING'";
+        try (Connection con = DBConnection.getConnection();
+                PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, projectId);
+            ps.setInt(2, studentId);
+            return ps.executeUpdate() == 1;
+        }
+    }
+}
