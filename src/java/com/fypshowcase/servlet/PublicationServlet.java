@@ -111,7 +111,7 @@ public class PublicationServlet extends HttpServlet {
                 String status = request.getParameter("status");
                 
                 
-                //if action = "update", detect the projectId and status
+                //if action = "update", update the status to updated 
                 if ("update".equals(action)){
                     int id = Integer.parseInt(projectId);
                     
@@ -130,6 +130,21 @@ public class PublicationServlet extends HttpServlet {
                     
                 }
                 
+                //if action = delete
+                else if ("delete".equals(action)){
+                    int id = Integer.parseInt(projectId);
+                    
+                    String sql = "DELETE FROM project WHERE project_id = ?";
+                    try {
+                        Connection conn = DriverManager.getConnection("jdbc:derby://localhost:1527/fypshowcase", "app", "app");
+                        PreparedStatement ps = conn.prepareStatement(sql);
+                        
+                        ps.setInt(1, id);
+                        ps.executeUpdate();
+                    } catch (SQLException ex) {
+                        Logger.getLogger(PublicationServlet.class.getName()).log(Level.SEVERE, null, ex);
+                    }
+                }
                 
                 // testing database connection on console
                 System.out.println("Action: " + action + " | Project ID: " + projectId + " | Status: " + status);
