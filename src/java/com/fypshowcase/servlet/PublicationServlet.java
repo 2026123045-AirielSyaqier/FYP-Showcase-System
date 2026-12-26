@@ -78,11 +78,6 @@ public class PublicationServlet extends HttpServlet {
                         ResultSet rs = ps.executeQuery();
                         
                         while (rs.next()){
-                            int id = rs.getInt("project_id");
-                            String title = rs.getString("title");
-                            String fullName = rs.getString("full_name");
-                            Double finalScore = rs.getDouble("final_score");
-                            String status = rs.getString("status");
                             
                             Project p = new Project();
                             
