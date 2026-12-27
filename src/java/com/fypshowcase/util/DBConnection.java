@@ -4,7 +4,6 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-/** Shared by every module: opens a connection to the Java DB database. */
 public final class DBConnection {
 
     private static final String URL = "jdbc:derby://localhost:1527/fypshowcase";

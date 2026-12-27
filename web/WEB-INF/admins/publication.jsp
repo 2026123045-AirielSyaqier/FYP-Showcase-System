@@ -1,195 +1,51 @@
-<%-- 
-    Document   : publication
-    Created on : Dec 25, 2026, 4:40:46 PM
-    Author     : User
---%>
-
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>Publication Page</title>
-        <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
-        <style>
-            /* Reset & Base Styles */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, Helvetica, sans-serif;
-        }
-
-        body {
-            background-color: #f4f6f9;
-            color: #333;
-        }
-
-        /* Top Navigation Bar */
-        .navbar {
-            background-color: #1a365d;
-            color: #ffffff;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 14px 32px;
-        }
-
-        .navbar .brand {
-            font-size: 18px;
-            font-weight: bold;
-            letter-spacing: 0.3px;
-        }
-
-        .navbar .nav-links a {
-            color: #e2e8f0;
-            text-decoration: none;
-            margin-left: 22px;
-            font-size: 14px;
-            transition: color 0.2s;
-        }
-
-        .navbar .nav-links a:hover {
-            color: #ffffff;
-        }
-
-        /* Main Page Container */
-        .container {
-            max-width: 1000px;
-            margin: 40px auto;
-            background-color: #ffffff;
-            padding: 36px 40px;
-            border-radius: 6px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-        }
-
-        /* Admin Badge */
-        .badge-admin {
-            display: inline-block;
-            background-color: #9b1c31;
-            color: #ffffff;
-            font-size: 12px;
-            font-weight: bold;
-            padding: 4px 12px;
-            border-radius: 12px;
-            margin-bottom: 14px;
-        }
-
-        /* Page Heading */
-        h1 {
-            color: #1a365d;
-            font-size: 28px;
-            margin-bottom: 24px;
-        }
-
-        /* Table Styles */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            border: 1px solid #e2e8f0;
-        }
-
-        thead th {
-            background-color: #eef2f7;
-            color: #1a202c;
-            text-align: left;
-            font-size: 14px;
-            font-weight: bold;
-            padding: 12px 14px;
-            border: 1px solid #e2e8f0;
-        }
-
-        tbody td {
-            padding: 14px;
-            font-size: 14px;
-            border: 1px solid #e2e8f0;
-            vertical-align: middle;
-        }
-
-        /* Status Dropdown */
-        .status-select {
-            padding: 7px 10px;
-            font-size: 13px;
-            border: 1px solid #cbd5e0;
-            border-radius: 4px;
-            background-color: #ffffff;
-            color: #1a202c;
-            min-width: 130px;
-            cursor: pointer;
-        }
-
-        /* Action Buttons */
-        .action-group {
-            display: flex;
-            gap: 6px;
-        }
-
-        .btn {
-            background-color: #1a365d;
-            color: #ffffff;
-            border: none;
-            padding: 8px 16px;
-            font-size: 13px;
-            font-weight: bold;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: background-color 0.2s;
-        }
-
-        .btn:hover {
-            background-color: #2c5282;
-        }
-            
-        </style>
-    </head>
-    <body>
-
-        <!-- Includes your existing WEB-INF/jspf/header.jspf -->
-        <%@ include file="/WEB-INF/jspf/header.jspf" %>
-
-        <!-- Main Content -->
-        <div class="container">
-            <span class="badge-admin">Admin</span>
-            <h1>Update Publication Status</h1>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Project</th>
-                        <th>Student</th>
-                        <th>Final Score</th>
-                        <th>Status</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <c:forEach var="p" items="${projects}">
-                        <tr>
-                            <td>${p.title}</td>
-                            <td>${p.fullName}</td>
-                            <td>${p.finalScore}</td>
-                            <td>
-                                <form id="form-${p.projectId}" action="${pageContext.request.contextPath}/admin/publication" method="post">
-                                    <input type="hidden" name="projectId" value="${p.projectId}">
-                                    <select name="status" class="status-select">
-                                        <option value="PENDING" ${p.status == 'PENDING' ? 'selected' : ''}>PENDING</option>
-                                        <option value="PUBLISHED" ${p.status == 'PUBLISHED' ? 'selected' : ''}>PUBLISHED</option>
-                                        <option value="HIDDEN" ${p.status == 'HIDDEN' ? 'selected' : ''}>HIDDEN</option>
-                                    </select>
-                                </form>
-                            </td>
-                            <td>
-                                <div class="action-group">
-                                    <button type="submit" form="form-${p.projectId}" name="action" value="update" class="btn">Update</button>
-                                    <button type="submit" form="form-${p.projectId}" name="action" value="delete" class="btn" onclick="return confirm('Are you sure you want to delete this project?');">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                    </c:forEach>
-                </tbody>
-            </table>
-        </div>
-
-    </body>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publication Page</title>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
+</head>
+<body>
+<%@include file="/WEB-INF/jspf/header.jspf"%>
+<div class="container">
+  <span class="badge-admin">Admin</span>
+  <h1>Update Publication Status</h1>
+  <table>
+    <tr><th>Project</th><th>Student</th><th>Final Score</th><th>Status</th><th>Action</th></tr>
+    <c:forEach var="p" items="${projects}">
+      <tr>
+        <td><c:out value="${p.title}"/></td>
+        <td><c:out value="${p.fullName}"/></td>
+        <td>
+          <c:choose>
+            <c:when test="${p.finalScore < 0}">Not graded</c:when>
+            <c:otherwise><fmt:formatNumber value="${p.finalScore}" maxFractionDigits="1"/></c:otherwise>
+          </c:choose>
+        </td>
+        <td>
+          <form id="form-${p.projectId}" action="${pageContext.request.contextPath}/admin/publication" method="post">
+            <input type="hidden" name="projectId" value="${p.projectId}">
+            <select name="status" class="status-select">
+              <option value="PENDING" ${p.status == 'PENDING' ? 'selected' : ''}>PENDING</option>
+              <option value="PUBLISHED" ${p.status == 'PUBLISHED' ? 'selected' : ''}>PUBLISHED</option>
+              <option value="HIDDEN" ${p.status == 'HIDDEN' ? 'selected' : ''}>HIDDEN</option>
+            </select>
+          </form>
+        </td>
+        <td>
+          <div class="action-group">
+            <button type="submit" form="form-${p.projectId}" name="action" value="update">Update</button>
+            <button type="submit" form="form-${p.projectId}" name="action" value="delete"
+                    onclick="return confirm('Are you sure you want to delete this project?');">Delete</button>
+          </div>
+        </td>
+      </tr>
+    </c:forEach>
+  </table>
+</div>
+</body>
 </html>
