@@ -46,14 +46,6 @@ Page addresses:
 | Project detail | `/project?id=1` | `@WebServlet("/project")` |
 | Lecturer grading | `/lecturer/grade` (list), `/lecturer/grade?id=1` (form) | `@WebServlet("/lecturer/grade")` |
 
-### Project detail and lecturer grading (Aleef)
-
-- **Project detail** (`ProjectDetailServlet` → `WEB-INF/project.jsp`): guests see only PUBLISHED projects; lecturers and the admin see every project; a student also sees their own pending ones. Each browser session adds one view to `view_count`. The page shows the final FYP score (average of all lecturers' final scores). The mark breakdown and comments are shown only to the owner, lecturers and the admin.
-- **Lecturer grading** (`GradeServlet` → `WEB-INF/lecturers/grade-list.jsp`, `grade.jsp`): LECTURER role only. Scores 0–100 with up to 2 decimals. One grade per lecturer per project: saving again updates it. A lecturer can delete only their own grade.
-- **Scoring** (`util/ScoreCalculator`): final = prototype × 40% + report × 30% + presentation × 30%, calculated on the server with `BigDecimal` and rounded to 2 decimals. The form shows a live preview.
-- Uses `ProjectDAO`, `GradeDAO` and model `Grade`. Added fields to `Project` (studentId, domainId, demoUrl, githubUrl, createdAt) and a **Grade Projects** link to `header.jspf` for lecturers.
-- Test login: `lim@example.com` / `changeme` (LECTURER).
-
 ## Set up (every member, once)
 
 Requirements: NetBeans IDE 8.2, JDK 8, GlassFish 4.1.1 and [GitHub Desktop](https://desktop.github.com).
@@ -67,23 +59,3 @@ Requirements: NetBeans IDE 8.2, JDK 8, GlassFish 4.1.1 and [GitHub Desktop](http
 7. Open `database/fypshowcase.sql`, select that connection in the toolbar above the editor, and click **Run SQL**.
 8. Right-click the project's **Libraries > Add Library > Java DB Driver** (skip if it is already listed).
 9. Press **F6**.
-
-## Working together
-
-Write and run code in NetBeans. Use GitHub Desktop to pull and push. Everyone works on the `main` branch.
-
-1. In GitHub Desktop, click **Fetch origin**, then **Pull origin** if it appears.
-2. Do your part in NetBeans and test it with **F6**.
-3. In GitHub Desktop, check that only your own changes are ticked.
-4. Type a short summary and click **Commit to main**.
-5. Click **Fetch origin** again. If **Pull origin** appears, pull and test again.
-6. Click **Push origin** and tell the group.
-
-If GitHub Desktop reports a **conflict**, stop and ask the group before changing anything.
-
-### Rules
-
-- Put your code in your own files: servlets, DAOs and models under `src/java/com/fypshowcase`, pages under `web/WEB-INF`.
-- Use `DBConnection.getConnection()` for the database.
-- Never commit `build` or `nbproject/private`.
-- Shared files (`style.css`, `header.jspf`, `web.xml`, the SQL script): tell the group before changing them.
