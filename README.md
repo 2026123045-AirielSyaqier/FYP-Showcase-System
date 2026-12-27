@@ -34,7 +34,7 @@ Each project is marked on three criteria: a working prototype (40%), the report 
 |--------|-------|
 | Home page, gallery, search and filter | Done |
 | Login and student portfolio | Not added yet |
-| Project detail and lecturer grading | Not added yet |
+| Project detail and lecturer grading | (project, lecturer/grade) Done |
 | Admin publication status and project deletion | (admin/publication) Done |
 | Dashboard | Not added yet |
 
@@ -44,6 +44,15 @@ The Login and View buttons show "404 Not Found" until those modules are added. T
 |------|---------|-----------------|
 | Login | `/login` | `@WebServlet("/login")` |
 | Project detail | `/project?id=1` | `@WebServlet("/project")` |
+| Lecturer grading | `/lecturer/grade` (list), `/lecturer/grade?id=1` (form) | `@WebServlet("/lecturer/grade")` |
+
+### Project detail and lecturer grading (Aleef)
+
+- **Project detail** (`ProjectDetailServlet` → `WEB-INF/project.jsp`): guests see only PUBLISHED projects; lecturers and the admin see every project; a student also sees their own pending ones. Each browser session adds one view to `view_count`. The page shows the final FYP score (average of all lecturers' final scores). The mark breakdown and comments are shown only to the owner, lecturers and the admin.
+- **Lecturer grading** (`GradeServlet` → `WEB-INF/lecturers/grade-list.jsp`, `grade.jsp`): LECTURER role only. Scores 0–100 with up to 2 decimals. One grade per lecturer per project: saving again updates it. A lecturer can delete only their own grade.
+- **Scoring** (`util/ScoreCalculator`): final = prototype × 40% + report × 30% + presentation × 30%, calculated on the server with `BigDecimal` and rounded to 2 decimals. The form shows a live preview.
+- Uses `ProjectDAO`, `GradeDAO` and model `Grade`. Added fields to `Project` (studentId, domainId, demoUrl, githubUrl, createdAt) and a **Grade Projects** link to `header.jspf` for lecturers.
+- Test login: `lim@example.com` / `changeme` (LECTURER).
 
 ## Set up (every member, once)
 
