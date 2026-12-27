@@ -33,12 +33,12 @@ Each project is marked on three criteria: a working prototype (40%), the report 
 | Module | State |
 |--------|-------|
 | Home page, gallery, search and filter | Done |
-| Login and student portfolio | Not added yet |
+| Login and student portfolio | (login, student/portfolio) Done |
 | Project detail and lecturer grading | (project, lecturer/grade) Done |
 | Admin publication status and project deletion | (admin/publication) Done |
 | Dashboard | Not added yet |
 
-The Login and View buttons show "404 Not Found" until those modules are added. The home and gallery pages already link to these addresses, so use them:
+Page addresses:
 
 | Page | Address | Servlet mapping |
 |------|---------|-----------------|
@@ -56,12 +56,34 @@ The Login and View buttons show "404 Not Found" until those modules are added. T
 
 ## Set up (every member, once)
 
-Requirements: NetBeans IDE 8.2, JDK 8 and GlassFish 4.1.1.
+Requirements: NetBeans IDE 8.2, JDK 8, GlassFish 4.1.1 and [GitHub Desktop](https://desktop.github.com).
 
-1. Clone this repository: **Team > Git > Clone**.
-2. Open the project: **File > Open Project**. If NetBeans reports a missing server, right-click the project, choose **Properties > Run** and select your GlassFish server.
-3. In the **Services** tab, right-click **Databases > Java DB** and choose **Start Server**.
-4. Right-click **Java DB** again, choose **Create Database**, and enter name `fypshowcase`, user `app`, password `app`.
-5. Open `database/fypshowcase.sql`, select that connection in the toolbar above the editor, and click **Run SQL**.
-6. Right-click the project's **Libraries > Add Library > Java DB Driver** (skip if it is already listed).
-7. Press **F6**.
+1. Send your GitHub username to the group leader and accept the invitation.
+2. Open GitHub Desktop and sign in.
+3. Choose **File > Clone repository**, pick `FYP-Showcase-System` (or paste its address on the **URL** tab), choose a folder and click **Clone**.
+4. In NetBeans, open that folder with **File > Open Project**. If NetBeans reports a missing server, right-click the project, choose **Properties > Run** and select your GlassFish server.
+5. In the **Services** tab, right-click **Databases > Java DB** and choose **Start Server**.
+6. Right-click **Java DB** again, choose **Create Database**, and enter name `fypshowcase`, user `app`, password `app`.
+7. Open `database/fypshowcase.sql`, select that connection in the toolbar above the editor, and click **Run SQL**.
+8. Right-click the project's **Libraries > Add Library > Java DB Driver** (skip if it is already listed).
+9. Press **F6**.
+
+## Working together
+
+Write and run code in NetBeans. Use GitHub Desktop to pull and push. Everyone works on the `main` branch.
+
+1. In GitHub Desktop, click **Fetch origin**, then **Pull origin** if it appears.
+2. Do your part in NetBeans and test it with **F6**.
+3. In GitHub Desktop, check that only your own changes are ticked.
+4. Type a short summary and click **Commit to main**.
+5. Click **Fetch origin** again. If **Pull origin** appears, pull and test again.
+6. Click **Push origin** and tell the group.
+
+If GitHub Desktop reports a **conflict**, stop and ask the group before changing anything.
+
+### Rules
+
+- Put your code in your own files: servlets, DAOs and models under `src/java/com/fypshowcase`, pages under `web/WEB-INF`.
+- Use `DBConnection.getConnection()` for the database.
+- Never commit `build` or `nbproject/private`.
+- Shared files (`style.css`, `header.jspf`, `web.xml`, the SQL script): tell the group before changing them.
