@@ -9,6 +9,9 @@
     <c:if test="${sessionScope.role == 'LECTURER'}">
       <a href="${pageContext.request.contextPath}/lecturer/grade">Grade Projects</a>
     </c:if>
+    <c:if test="${sessionScope.role == 'ADMIN'}">
+      <a href="${pageContext.request.contextPath}/admin/dashboard">Dashboard</a>
+    </c:if>
     <c:choose>
       <c:when test="${empty sessionScope.userId}">
         <a href="${pageContext.request.contextPath}/login">Login</a>

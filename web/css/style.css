@@ -66,6 +66,62 @@ td button { margin-top: 0; }
 .stat b { display: block; font-size: 26px; color: var(--navy); }
 .note { background: rgba(255, 244, 204, .7); border: var(--edge); border-left: 4px solid #e0b030; border-radius: 10px; padding: 10px 14px; font-size: 13px; margin: 12px 0; }
 
+/* Dashboard page layout (keeps existing dashboard.jsp markup unchanged) */
+main.container:has(> .kpi-grid) {
+  max-width: 960px;
+  margin: 28px auto;
+  padding: 0 20px;
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  animation: none;
+}
+.page-title { color: var(--navy); font-size: 2rem; font-weight: 700; margin: 0 0 18px; }
+.alert-error {
+  background: rgba(254, 226, 226, .78);
+  border: var(--edge);
+  border-left: 4px solid #a3303f;
+  border-radius: 10px;
+  color: #7f1d1d;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+.kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 18px; }
+.kpi-card {
+  background: var(--glass);
+  border: var(--edge);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  padding: 20px 16px;
+  text-align: center;
+}
+.kpi-value { color: var(--navy); font-size: 1.85rem; font-weight: 700; line-height: 1.2; }
+.kpi-label { color: #334155; font-size: 0.92rem; margin-top: 4px; }
+.card > h2:first-child { margin: 0 0 16px; font-size: 1.15rem; }
+.empty-text { color: #4d607a; font-size: 14px; }
+.bar-list { display: flex; flex-direction: column; gap: 10px; }
+.bar-list .bar-row { margin: 0; gap: 16px; }
+.bar-label { width: 180px; flex-shrink: 0; font-size: 14px; color: #1c2533; }
+.bar-track { flex: 1; max-width: 420px; padding-right: 48px; display: flex; align-items: center; gap: 8px; }
+.bar-fill { height: 18px; background: #2f6db5; border-radius: 9px; flex-shrink: 0; }
+.bar-value { font-size: 13px; color: #334155; white-space: nowrap; }
+.table-wrap { overflow-x: auto; }
+.card .table-wrap table {
+  background: rgba(255, 255, 255, .42);
+  border: 1px solid rgba(31, 58, 95, .12);
+  border-radius: 10px;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  animation: none;
+}
+
 /* Home page */
 .hero { margin: 24px 16px; padding: 48px 16px 40px; text-align: center; color: #fff; background: linear-gradient(135deg, rgba(31, 58, 95, .9), rgba(47, 109, 181, .75)); border: 1px solid rgba(255, 255, 255, .35); border-radius: 22px; box-shadow: var(--shadow); }
 .hero-inner { max-width: 720px; margin: 0 auto; }
@@ -95,6 +151,11 @@ footer p { margin: 0; }
   .step { border-right: 0; border-bottom: 1px solid rgba(31, 58, 95, .12); }
   .step:last-child { border-bottom: 0; }
   .container { margin: 16px 8px; padding: 18px; overflow-x: auto; }
+  main.container:has(> .kpi-grid) { margin: 16px auto; padding: 0 16px; overflow-x: visible; }
+  .kpi-grid { grid-template-columns: 1fr; }
+  .bar-list .bar-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .bar-label { width: auto; }
+  .bar-track { width: 100%; max-width: 100%; padding-right: 40px; }
 }
 
 /* ===== Motion ===== */
@@ -114,9 +175,9 @@ body::before {
 }
 
 /* Panels rise in when the page loads */
-.card, .hero, .steps, .container, table { animation: rise .6s ease-out backwards; }
-.grid .card:nth-child(2), .stats .card:nth-child(2) { animation-delay: .1s; }
-.grid .card:nth-child(3), .stats .card:nth-child(3) { animation-delay: .2s; }
+.card, .kpi-card, .hero, .steps, .container, table { animation: rise .6s ease-out backwards; }
+.grid .card:nth-child(2), .stats .card:nth-child(2), .kpi-grid .kpi-card:nth-child(2) { animation-delay: .1s; }
+.grid .card:nth-child(3), .stats .card:nth-child(3), .kpi-grid .kpi-card:nth-child(3) { animation-delay: .2s; }
 .grid .card:nth-child(n+4), .stats .card:nth-child(n+4) { animation-delay: .3s; }
 @keyframes rise {
   from { opacity: 0; transform: translateY(18px); }
@@ -124,8 +185,8 @@ body::before {
 }
 
 /* Cards lift on hover */
-.grid .card, .stats .card { transition: transform .25s, box-shadow .25s; }
-.grid .card:hover, .stats .card:hover {
+.grid .card, .stats .card, .kpi-card { transition: transform .25s, box-shadow .25s; }
+.grid .card:hover, .stats .card:hover, .kpi-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 16px 36px rgba(31, 58, 95, .25);
 }
