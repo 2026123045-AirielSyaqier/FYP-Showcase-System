@@ -7,13 +7,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - FYP-Showcase</title>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
+   <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
+   <link rel="stylesheet" href="${pageContext.request.contextPath}/css/dashboard.css?v=1">
 </head>
 <body>
 
     <%@ include file="/WEB-INF/jspf/header.jspf" %>
 
     <main class="container">
+        <a class="back" href="${pageContext.request.contextPath}/home">&larr; Back to home</a><br>
         <h1 class="page-title">Dashboard</h1>
 
         <c:if test="${not empty errorMessage}">

@@ -12,6 +12,7 @@
 <body>
 <%@include file="/WEB-INF/jspf/header.jspf"%>
 <div class="container">
+  <a class="back" href="${pageContext.request.contextPath}/admin/dashboard">&larr; Back to dashboard</a><br>
   <span class="badge-admin">Admin</span>
   <h1>Update Publication Status</h1>
   <table>

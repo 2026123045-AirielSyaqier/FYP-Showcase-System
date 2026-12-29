@@ -215,3 +215,48 @@ tr:hover td { background: rgba(255, 255, 255, .5); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ===== Table actions (grading page) ===== */
+td { vertical-align: middle; }
+td .action-group { align-items: center; gap: 8px; }
+td .action-group form { margin: 0; }
+td .action-group .btn, td .action-group button {
+  margin: 0; min-width: 84px; padding: 8px 16px;
+  font-size: 14px; line-height: 1.2; text-align: center;
+}
+td .action-group form button { background: #a3303f; }
+td .action-group form button:hover { background: #842532; }
+
+td a:not(.btn), td a:not(.btn):visited { color: var(--navy); font-weight: bold; text-decoration: none; }
+td a:not(.btn):hover { color: #2f6db5; text-decoration: underline; }
+
+/* ===== Header ===== */
+header.topbar { flex-wrap: wrap; gap: 10px; padding: 10px 24px; box-shadow: 0 4px 20px rgba(31, 58, 95, .25); }
+header .brand { display: flex; align-items: center; gap: 10px; margin: 0; color: #fff; font-size: 17px; font-weight: bold; }
+header .brand:hover { text-decoration: none; }
+header .logo { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; font-size: 13px; background: linear-gradient(135deg, #4f9be8, #9b82f0); }
+header nav { display: flex; flex-wrap: wrap; gap: 6px; }
+header nav a { margin: 0; padding: 8px 14px; border-radius: 20px; color: #fff; transition: background-color .2s; }
+header nav a:hover { background: rgba(255, 255, 255, .15); text-decoration: none; }
+header nav a.active { background: rgba(255, 255, 255, .25); font-weight: bold; }
+header nav a.cta { background: #fff; color: var(--navy); font-weight: bold; }
+
+/* ===== Back button ===== */
+a.back, a.back:visited { display: inline-block; margin: 0 0 14px; padding: 8px 16px; border-radius: 20px; background: var(--glass); border: var(--edge); box-shadow: var(--shadow); color: var(--navy); font-size: 14px; font-weight: bold; text-decoration: none; }
+a.back:hover { background: #fff; }
+
+/* ===== Grading form ===== */
+main.grade-page { max-width: 780px; }
+.grade-page > p a:not(.back) { color: var(--navy); font-weight: bold; }
+.grade-page form.card { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 14px; }
+.grade-page form.card > * { grid-column: 1 / -1; }
+.grade-page label[for$="Score"] { grid-row: 1; }
+.grade-page input[type="number"] { grid-row: 2; }
+.grade-page label[for="prototypeScore"], #prototypeScore { grid-column: 1; }
+.grade-page label[for="reportScore"], #reportScore { grid-column: 2; }
+.grade-page label[for="presentationScore"], #presentationScore { grid-column: 3; }
+.grade-page form.card button { justify-self: end; }
+#finalPreview { font-size: 24px; color: var(--navy); }
+@media (max-width: 600px) {
+  .grade-page form.card { display: block; }
+}

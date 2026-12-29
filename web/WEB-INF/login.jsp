@@ -11,6 +11,7 @@
 <body>
 <%@include file="/WEB-INF/jspf/header.jspf"%>
 <main style="max-width: 420px;">
+  <a class="back" href="${pageContext.request.contextPath}/home">&larr; Back to home</a><br>
   <h1>Log in</h1>
   <c:if test="${not empty error}">
     <p class="note" role="alert"><c:out value="${error}"/></p>

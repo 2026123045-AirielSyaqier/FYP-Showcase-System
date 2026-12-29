@@ -12,7 +12,7 @@
 <body>
 <%@include file="/WEB-INF/jspf/header.jspf"%>
 <main>
-  <p><a href="${pageContext.request.contextPath}/gallery">&larr; Back to gallery</a></p>
+  <a class="back" href="${pageContext.request.contextPath}/gallery">&larr; Back to gallery</a>
   <h1><c:out value="${project.title}"/></h1>
   <span class="tag"><c:out value="${project.domainName}"/></span>
   <c:if test="${project.status != 'PUBLISHED'}">

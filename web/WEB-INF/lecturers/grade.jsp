@@ -10,10 +10,9 @@
 </head>
 <body>
 <%@include file="/WEB-INF/jspf/header.jspf"%>
-<main>
-  <p><a href="${pageContext.request.contextPath}/lecturer/grade">&larr; Back to all projects</a></p>
-  <span class="role">Lecturer</span>
-  <h1>Grade: <c:out value="${project.title}"/></h1>
+<main class="grade-page">
+  <a class="back" href="${pageContext.request.contextPath}/lecturer/grade">&larr; Back to all projects</a><br>
+  <span class="role lecturer">Lecturer</span>
   <p>Student: <c:out value="${project.fullName}"/> &middot; <c:out value="${project.domainName}"/> &middot; ${project.status}
      &middot; <a href="${pageContext.request.contextPath}/project?id=${project.projectId}">View project</a></p>
 

@@ -12,7 +12,8 @@
 <body>
 <%@include file="/WEB-INF/jspf/header.jspf"%>
 <main>
-  <span class="role">Lecturer</span>
+  <a class="back" href="${pageContext.request.contextPath}/home">&larr; Back to home</a><br>
+  <span class="role lecturer">Lecturer</span>
   <h1>Grade Projects</h1>
   <c:if test="${not empty message}">
     <p class="note" role="status"><c:out value="${message}"/></p>

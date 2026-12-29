@@ -11,6 +11,7 @@
 <body>
 <%@include file="/WEB-INF/jspf/header.jspf"%>
 <main>
+  <a class="back" href="${pageContext.request.contextPath}/home">&larr; Back to home</a><br>
   <span class="role guest">Guest</span>
   <h1>Project Gallery</h1>
   <form class="card" action="${pageContext.request.contextPath}/gallery" method="get">

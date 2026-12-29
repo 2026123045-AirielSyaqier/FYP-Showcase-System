@@ -11,6 +11,7 @@
 <body>
 <%@include file="/WEB-INF/jspf/header.jspf"%>
 <main>
+  <a class="back" href="${pageContext.request.contextPath}/home">&larr; Back to home</a><br>
   <span class="role student">Student</span>
   <h1>Create Project Portfolio</h1>
   <c:if test="${not empty error}">
