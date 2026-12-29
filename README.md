@@ -36,15 +36,18 @@ Each project is marked on three criteria: a working prototype (40%), the report 
 | Login and student portfolio | (login, student/portfolio) Done |
 | Project detail and lecturer grading | (project, lecturer/grade) Done |
 | Admin publication status and project deletion | (admin/publication) Done |
-| Dashboard | Not added yet |
+| Dashboard | Done |
 
 Page addresses:
 
 | Page | Address | Servlet mapping |
 |------|---------|-----------------|
 | Login | `/login` | `@WebServlet("/login")` |
+| Student Portfolio | `/portfolio` | `@WebServlet("/student/portfolio")` |
 | Project detail | `/project?id=1` | `@WebServlet("/project")` |
 | Lecturer grading | `/lecturer/grade` (list), `/lecturer/grade?id=1` (form) | `@WebServlet("/lecturer/grade")` |
+| Admin | `/admin/publication` (list), | `@WebServlet("/admin/publication")` |
+| Dashboard | `/admin/dashboard` (list), | `@WebServlet("/admin/dashboard")` |
 
 ## Set up (every member, once)
 
