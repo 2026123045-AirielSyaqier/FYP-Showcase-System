@@ -163,6 +163,12 @@ public class DashboardServlet extends HttpServlet {
         request.setAttribute("mostViewedProjects", mostViewedProjects);
         request.setAttribute("domainStats", domainStats);
         request.setAttribute("industryEngagements", industryEngagements);
+        
+        try {
+            com.fypshowcase.dao.DashboardExtras.load(request);
+        } catch (SQLException e) {
+            throw new ServletException("Could not load the dashboard", e);
+        }
 
         request.getRequestDispatcher("/WEB-INF/admins/dashboard.jsp").forward(request, response);
     }

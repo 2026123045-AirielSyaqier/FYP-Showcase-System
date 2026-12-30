@@ -1,0 +1,30 @@
+<section class="kpi-grid four">
+  <div class="kpi-card"><div class="kpi-value">${stats.pending}</div><div class="kpi-label">Pending Projects</div></div>
+  <div class="kpi-card"><div class="kpi-value">${stats.students}</div><div class="kpi-label">Students</div></div>
+  <div class="kpi-card"><div class="kpi-value">${stats.lecturers}</div><div class="kpi-label">Lecturers</div></div>
+  <div class="kpi-card"><div class="kpi-value">${empty stats.average ? '-' : stats.average}</div><div class="kpi-label">Average Score</div></div>
+</section>
+
+<section class="card">
+  <h2>Needs Attention</h2>
+  <c:forEach var="p" items="${pendingList}">
+    <p><span class="tag">Publish</span> <a href="${pageContext.request.contextPath}/admin/publication"><c:out value="${p.title}"/></a></p>
+  </c:forEach>
+  <c:forEach var="p" items="${ungradedList}">
+    <p><span class="tag">Not graded</span> <a href="${pageContext.request.contextPath}/project?id=${p.project_id}"><c:out value="${p.title}"/></a></p>
+  </c:forEach>
+  <c:if test="${empty pendingList && empty ungradedList}"><p>All caught up.</p></c:if>
+</section>
+
+<section class="card">
+  <h2>Project Status</h2>
+  <c:set var="total" value="${stats.published + stats.pending + stats.hidden}"/>
+  <c:if test="${total > 0}">
+    <c:set var="a" value="${stats.published * 100 / total}"/>
+    <c:set var="b" value="${a + stats.pending * 100 / total}"/>
+    <div class="donut" style="background: conic-gradient(#26764a 0 ${a}%, #e0b030 ${a}% ${b}%, #a3303f ${b}% 100%);"></div>
+  </c:if>
+  <p class="legend"><span style="color:#26764a">&#9679;</span> Published ${stats.published}
+    <span style="color:#e0b030">&#9679;</span> Pending ${stats.pending}
+    <span style="color:#a3303f">&#9679;</span> Hidden ${stats.hidden}</p>
+</section>

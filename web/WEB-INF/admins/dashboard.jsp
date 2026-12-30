@@ -17,6 +17,8 @@
     <main class="container">
         <a class="back" href="${pageContext.request.contextPath}/home">&larr; Back to home</a><br>
         <h1 class="page-title">Dashboard</h1>
+        
+        <a class="btn export" href="${pageContext.request.contextPath}/admin/export">Export CSV</a>
 
         <c:if test="${not empty errorMessage}">
             <div class="alert-error">
@@ -44,6 +46,8 @@
                 <div class="kpi-label">Industry Partners Engaged</div>
             </div>
         </section>
+               
+        <%@ include file="/WEB-INF/jspf/extras-top.jspf" %>
 
         <section class="card">
             <h2>Most Viewed Projects</h2>
@@ -125,6 +129,7 @@
                 </c:otherwise>
             </c:choose>
         </section>
+        <%@ include file="/WEB-INF/jspf/extras-bottom.jspf" %>
     </main>
 
 </body>

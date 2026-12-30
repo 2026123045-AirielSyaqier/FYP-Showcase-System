@@ -1,0 +1,22 @@
+<section class="card">
+  <h2>Top Scored Projects</h2>
+  <c:forEach var="p" items="${topScored}">
+    <p><a href="${pageContext.request.contextPath}/project?id=${p.project_id}"><c:out value="${p.title}"/></a> <strong>${p.score}</strong></p>
+  </c:forEach>
+  <c:if test="${empty topScored}"><p>No grades yet.</p></c:if>
+</section>
+
+<section class="card">
+  <h2>Interested Partners</h2>
+  <c:forEach var="l" items="${leads}">
+    <p><strong><c:out value="${l.company_name}"/></strong> (<c:out value="${l.contact_email}"/>)<br><c:out value="${l.title}"/></p>
+  </c:forEach>
+  <c:if test="${empty leads}"><p>No enquiries yet.</p></c:if>
+</section>
+
+<section class="card wide">
+  <h2>Recent Activity</h2>
+  <c:forEach var="r" items="${recent}">
+    <p><fmt:formatDate value="${r.at_time}" pattern="d MMM, h:mm a"/> - <c:out value="${r.activity}"/></p>
+  </c:forEach>
+</section>
