@@ -14,6 +14,7 @@
     <c:if test="${sessionScope.role == 'ADMIN'}">
       <a class="${path == '/admin/dashboard' ? 'active' : ''}" href="${base}/admin/dashboard">Dashboard</a>
       <a class="${path == '/admin/publication' ? 'active' : ''}" href="${base}/admin/publication">Publication</a>
+      <a href="${pageContext.request.contextPath}/admin/users">Lecturers</a>
     </c:if>
     <c:choose>
       <c:when test="${empty sessionScope.userId}">
@@ -25,3 +26,7 @@
     </c:choose>
   </nav>
 </header>
+<c:if test="${not empty sessionScope.flash}">
+  <p class="note" role="status" style="max-width: 1000px; margin: 14px auto;"><c:out value="${sessionScope.flash}"/></p>
+  <c:remove var="flash" scope="session"/>
+</c:if>

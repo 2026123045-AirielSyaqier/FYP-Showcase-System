@@ -27,6 +27,9 @@
     <h2>About the project</h2>
     <p><c:out value="${project.description}"/></p>
     <p>
+      <c:if test="${hasReport}">
+        <a class="btn" href="${pageContext.request.contextPath}/report?id=${project.projectId}" target="_blank">View report (PDF)</a>
+      </c:if>
       <c:if test="${not empty project.demoUrl}">
         <a class="btn" href="<c:out value='${project.demoUrl}'/>" target="_blank" rel="noopener">Live demo</a>
       </c:if>
@@ -35,6 +38,19 @@
       </c:if>
     </p>
   </div>
+
+  <c:if test="${empty sessionScope.userId && project.status == 'PUBLISHED'}">
+    <h2>Industry partners</h2>
+    <form class="card" action="${pageContext.request.contextPath}/engage" method="post">
+      <input type="hidden" name="projectId" value="${project.projectId}">
+      <label for="company">Company</label>
+      <input type="text" id="company" name="company" maxlength="100" required>
+      <label for="email">Contact email</label>
+      <input type="email" id="email" name="email" maxlength="100" required>
+      <button type="submit" name="type" value="BOOKMARK">Bookmark</button>
+      <button type="submit" name="type" value="CONTACT">I'm interested</button>
+    </form>
+  </c:if>
 
   <h2>FYP Score</h2>
   <div class="stats">
@@ -54,7 +70,7 @@
   <c:if test="${showBreakdown && not empty grades}">
     <h2>Grade breakdown</h2>
     <table>
-      <tr><th>Lecturer</th><th>Prototype (40%)</th><th>Report (30%)</th><th>Presentation (30%)</th><th>Final</th><th>Comments</th></tr>
+      <tr><th>Lecturer</th><th>Prototype /100<br>(weight 40%)</th><th>Report /100<br>(weight 30%)</th><th>Presentation /100<br>(weight 30%)</th><th>Final /100</th><th>Comments</th></tr>
       <c:forEach var="g" items="${grades}">
         <tr>
           <td><c:out value="${g.lecturerName}"/></td>

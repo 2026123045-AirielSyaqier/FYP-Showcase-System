@@ -16,6 +16,11 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
+/**
+ * /project?id=N - full project page.
+ * Guests and industry partners only see PUBLISHED projects. Lecturers and the admin see
+ * every project; a student also sees their own unpublished ones.
+ */
 @WebServlet(name = "ProjectDetailServlet", urlPatterns = {"/project"})
 public class ProjectDetailServlet extends HttpServlet {
 
@@ -51,6 +56,13 @@ public class ProjectDetailServlet extends HttpServlet {
                 project.setViewCount(project.getViewCount() + 1);
             }
 
+            request.setAttribute("hasReport", new java.io.File(
+                    System.getProperty("user.home") + "/fyp-uploads/" + id + ".pdf").exists());
+            Object partner = request.getSession().getAttribute("partnerId");
+            if (partner != null && "PUBLISHED".equals(project.getStatus())&& request.getSession().getAttribute("partnerViewed" + id) == null) {
+                EngagementServlet.record((Integer) partner, id, "VIEW");
+                request.getSession().setAttribute("partnerViewed" + id, true);
+            }
             List<Grade> grades = new GradeDAO().findByProject(id);
             request.setAttribute("project", project);
             request.setAttribute("grades", grades);
@@ -63,6 +75,7 @@ public class ProjectDetailServlet extends HttpServlet {
         request.getRequestDispatcher("/WEB-INF/project.jsp").forward(request, response);
     }
 
+    /** Counts one view per project per browser session, so refreshing does not inflate it. */
     @SuppressWarnings("unchecked")
     private boolean countFirstView(HttpServletRequest request, int projectId) {
         HttpSession session = request.getSession(true);

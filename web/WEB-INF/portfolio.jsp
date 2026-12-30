@@ -18,24 +18,25 @@
     <p class="note" role="alert"><c:out value="${error}"/></p>
   </c:if>
   <form class="card" action="${pageContext.request.contextPath}/student/portfolio" method="post" enctype="multipart/form-data">
-    <input type="hidden" name="action" value="create">
+    <input type="hidden" name="action" value="save">
+    <input type="hidden" name="editId" value="${edit.id}">
     <label for="title">Project Title</label>
-    <input type="text" id="title" name="title" maxlength="150" required value="<c:out value='${param.title}'/>">
+    <input type="text" id="title" name="title" maxlength="150" required value="<c:out value='${not empty error ? param.title : edit.title}'/>">
     <label for="domainId">Technology Domain</label>
     <select id="domainId" name="domainId">
       <c:forEach var="d" items="${domains}">
-        <option value="${d.key}" ${param.domainId == d.key ? 'selected' : ''}><c:out value="${d.value}"/></option>
+        <option value="${d.key}" ${(not empty error ? param.domainId : edit.domainId) == d.key ? 'selected' : ''}><c:out value="${d.value}"/></option>
       </c:forEach>
     </select>
     <label for="description">Description / Pitch</label>
-    <textarea id="description" name="description" rows="5" maxlength="2000"><c:out value="${param.description}"/></textarea>
+    <textarea id="description" name="description" rows="5" maxlength="2000"><c:out value="${not empty error ? param.description : edit.description}"/></textarea>
     <label for="demoUrl">Demo URL</label>
-    <input type="text" id="demoUrl" name="demoUrl" placeholder="https://" value="<c:out value='${param.demoUrl}'/>">
+    <input type="text" id="demoUrl" name="demoUrl" placeholder="https://" value="<c:out value='${not empty error ? param.demoUrl : edit.demoUrl}'/>">
     <label for="githubUrl">GitHub URL</label>
-    <input type="text" id="githubUrl" name="githubUrl" placeholder="https://github.com/..." value="<c:out value='${param.githubUrl}'/>">
+    <input type="text" id="githubUrl" name="githubUrl" placeholder="https://github.com/..." value="<c:out value='${not empty error ? param.githubUrl : edit.githubUrl}'/>">
     <label for="report">Screenshots / Report (PDF, up to 10 MB)</label>
     <input type="file" id="report" name="report" accept=".pdf">
-    <button type="submit">Submit Portfolio</button>
+    <button type="submit">${empty edit ? 'Submit Portfolio' : 'Save changes'}</button>
   </form>
   <div class="note">Saved projects start as PENDING until the admin publishes them.</div>
 
@@ -44,7 +45,7 @@
     <tr><th>Title</th><th>Domain</th><th>Status</th><th>Action</th></tr>
     <c:forEach var="p" items="${projects}">
       <tr>
-        <td><c:out value="${p.title}"/></td>
+        <td><a href="${pageContext.request.contextPath}/project?id=${p.projectId}"><c:out value="${p.title}"/></a></td>
         <td><c:out value="${p.domainName}"/></td>
         <td>${p.status}</td>
         <td>
@@ -55,6 +56,7 @@
                 <input type="hidden" name="action" value="delete">
                 <input type="hidden" name="projectId" value="${p.projectId}">
                 <button type="submit">Delete</button>
+                <a class="btn" style="margin: 0 0 0 6px;" href="${pageContext.request.contextPath}/student/portfolio?edit=${p.projectId}">Edit</a>
               </form>
             </c:when>
             <c:otherwise>

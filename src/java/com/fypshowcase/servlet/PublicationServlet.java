@@ -86,6 +86,7 @@ public class PublicationServlet extends HttpServlet {
         } catch (SQLException e) {
             throw new ServletException("Could not change the project", e);
         }
+        request.getSession().setAttribute("flash", "delete".equals(action) ? "Project deleted." : "Status updated.");
         response.sendRedirect(request.getContextPath() + "/admin/publication");
     }
 

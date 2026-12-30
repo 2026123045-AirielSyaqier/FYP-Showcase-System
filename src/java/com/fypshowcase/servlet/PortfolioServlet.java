@@ -50,6 +50,7 @@ public class PortfolioServlet extends HttpServlet {
                 int projectId = Integer.parseInt(request.getParameter("projectId"));
                 if (dao.deletePending(projectId, studentId)) {
                     Files.deleteIfExists(UPLOADS.resolve(projectId + ".pdf"));
+                    request.getSession().setAttribute("flash", "Project deleted.");
                 }
             } else {
                 Part file = request.getPart("report");
@@ -75,8 +76,18 @@ public class PortfolioServlet extends HttpServlet {
                     return;
                 }
 
-                int projectId = dao.create(studentId, Integer.parseInt(request.getParameter("domainId")),
-                        title, description, demoUrl, githubUrl);
+                int domainId = Integer.parseInt(request.getParameter("domainId"));
+                Integer editId = ProjectDetailServlet.parseId(request.getParameter("editId"));
+                int projectId;
+                if (editId == null) {
+                    projectId = dao.create(studentId, domainId, title, description, demoUrl, githubUrl);
+                } else if (dao.updatePending(editId, studentId, domainId, title, description, demoUrl, githubUrl)) {
+                    projectId = editId;
+                } else {
+                    response.sendError(HttpServletResponse.SC_NOT_FOUND);
+                    return;
+                }
+                request.getSession().setAttribute("flash", editId == null ? "Project submitted." : "Project updated.");
                 if (hasFile) {
                     Files.createDirectories(UPLOADS);
                     try (InputStream in = file.getInputStream()) {
@@ -94,6 +105,11 @@ public class PortfolioServlet extends HttpServlet {
     private void show(HttpServletRequest request, HttpServletResponse response, int studentId)
             throws ServletException, IOException {
         try {
+            Integer editId = ProjectDetailServlet.parseId(request.getParameter(
+                    "GET".equals(request.getMethod()) ? "edit" : "editId"));
+            if (editId != null) {
+                request.setAttribute("edit", dao.findPending(editId, studentId));
+            }
             request.setAttribute("domains", dao.findDomains());
             request.setAttribute("projects", dao.findByStudent(studentId));
         } catch (SQLException e) {

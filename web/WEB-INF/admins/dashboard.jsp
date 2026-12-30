@@ -107,7 +107,7 @@
                                     <th>Company</th>
                                     <th>Views</th>
                                     <th>Bookmarks</th>
-                                    <th>Contacts</th>
+                                    <th>Interested</th>
                                 </tr>
                             </thead>
                             <tbody>

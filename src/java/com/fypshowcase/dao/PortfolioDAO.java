@@ -78,4 +78,45 @@ public class PortfolioDAO {
             return ps.executeUpdate() == 1;
         }
     }
+
+    /** The student's own PENDING project, or null. */
+    public Map<String, Object> findPending(int projectId, int studentId) throws SQLException {
+        String sql = "SELECT project_id, domain_id, title, description, demo_url, github_url FROM project "
+                + "WHERE project_id = ? AND student_id = ? AND status = 'PENDING'";
+        try (Connection con = DBConnection.getConnection();
+                PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, projectId);
+            ps.setInt(2, studentId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) {
+                    return null;
+                }
+                Map<String, Object> p = new LinkedHashMap<>();
+                p.put("id", rs.getInt(1));
+                p.put("domainId", rs.getInt(2));
+                p.put("title", rs.getString(3));
+                p.put("description", rs.getString(4));
+                p.put("demoUrl", rs.getString(5));
+                p.put("githubUrl", rs.getString(6));
+                return p;
+            }
+        }
+    }
+
+    public boolean updatePending(int projectId, int studentId, int domainId, String title,
+            String description, String demoUrl, String githubUrl) throws SQLException {
+        String sql = "UPDATE project SET domain_id = ?, title = ?, description = ?, demo_url = ?, github_url = ? "
+                + "WHERE project_id = ? AND student_id = ? AND status = 'PENDING'";
+        try (Connection con = DBConnection.getConnection();
+                PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, domainId);
+            ps.setString(2, title);
+            ps.setString(3, description);
+            ps.setString(4, demoUrl);
+            ps.setString(5, githubUrl);
+            ps.setInt(6, projectId);
+            ps.setInt(7, studentId);
+            return ps.executeUpdate() == 1;
+        }
+    }
 }

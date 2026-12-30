@@ -13,6 +13,7 @@
 <main class="grade-page">
   <a class="back" href="${pageContext.request.contextPath}/lecturer/grade">&larr; Back to all projects</a><br>
   <span class="role lecturer">Lecturer</span>
+  <h1>Grade: <c:out value="${project.title}"/></h1>
   <p>Student: <c:out value="${project.fullName}"/> &middot; <c:out value="${project.domainName}"/> &middot; ${project.status}
      &middot; <a href="${pageContext.request.contextPath}/project?id=${project.projectId}">View project</a></p>
 
@@ -31,13 +32,13 @@
   <form class="card" action="${pageContext.request.contextPath}/lecturer/grade" method="post">
     <input type="hidden" name="action" value="save">
     <input type="hidden" name="projectId" value="${project.projectId}">
-    <label for="prototypeScore">Working prototype (40%)</label>
+    <label for="prototypeScore">Working prototype (out of 100, weight 40%)</label>
     <input type="number" id="prototypeScore" name="prototypeScore" min="0" max="100" step="0.01" required
            value="<c:out value='${proto}'/>">
-    <label for="reportScore">Report (30%)</label>
+    <label for="reportScore">Report (out of 100, weight 30%)</label>
     <input type="number" id="reportScore" name="reportScore" min="0" max="100" step="0.01" required
            value="<c:out value='${rep}'/>">
-    <label for="presentationScore">Presentation (30%)</label>
+    <label for="presentationScore">Presentation (out of 100, weight 30%)</label>
     <input type="number" id="presentationScore" name="presentationScore" min="0" max="100" step="0.01" required
            value="<c:out value='${pres}'/>">
     <label for="comments">Comments (optional)</label>
@@ -45,7 +46,6 @@
     <p><strong>Final score: <span id="finalPreview">-</span></strong></p>
     <button type="submit">${empty myGrade ? 'Save Grade' : 'Update Grade'}</button>
   </form>
-  <div class="note">Scores are out of 100. The final score is calculated and saved by the server; the preview above is only a guide.</div>
 
   <c:if test="${not empty myGrade}">
     <form action="${pageContext.request.contextPath}/lecturer/grade" method="post"
