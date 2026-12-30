@@ -29,7 +29,7 @@ public class DashboardExtras {
             + "WHERE p.status = 'PUBLISHED' AND NOT EXISTS "
             + "(SELECT 1 FROM grade g WHERE g.project_id = p.project_id) ORDER BY p.title";
 
-    private static final String LEADS = "SELECT ip.company_name, ip.contact_email, p.project_id, p.title "
+    private static final String LEADS = "SELECT ip.company_name, ip.contact_email, ip.industry_sector, p.project_id, p.title "
             + "FROM industry_engagement e "
             + "JOIN industry_partner ip ON e.partner_id = ip.partner_id "
             + "JOIN project p ON e.project_id = p.project_id "

@@ -28,7 +28,7 @@ public class PortfolioDAO {
     }
 
     public List<Project> findByStudent(int studentId) throws SQLException {
-        String sql = "SELECT p.project_id, p.title, p.status, d.domain_name "
+        String sql = "SELECT p.project_id, p.title, p.status, d.domain_name, p.created_at "
                 + "FROM project p JOIN tech_domain d ON p.domain_id = d.domain_id "
                 + "WHERE p.student_id = ? ORDER BY p.project_id";
         try (Connection con = DBConnection.getConnection();
@@ -42,6 +42,7 @@ public class PortfolioDAO {
                     p.setTitle(rs.getString("title"));
                     p.setStatus(rs.getString("status"));
                     p.setDomainName(rs.getString("domain_name"));
+                    p.setCreatedAt(rs.getTimestamp("created_at"));
                     projects.add(p);
                 }
                 return projects;

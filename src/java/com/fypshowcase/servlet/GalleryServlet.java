@@ -13,8 +13,7 @@ import javax.servlet.http.HttpServletResponse;
 public class GalleryServlet extends HttpServlet {
 
     @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)throws ServletException, IOException {
         request.setCharacterEncoding("UTF-8");
         String q = clean(request.getParameter("q"));
         String domain = clean(request.getParameter("domain"));
@@ -23,6 +22,10 @@ public class GalleryServlet extends HttpServlet {
         try {
             request.setAttribute("projects", dao.search(q, domain));
             request.setAttribute("domains", dao.findDomainNames());
+            try (java.sql.Connection con = com.fypshowcase.util.DBConnection.getConnection()) {
+                request.setAttribute("domainList", com.fypshowcase.dao.DashboardExtras.rows(con,
+                        "SELECT domain_name, description FROM tech_domain ORDER BY domain_id"));
+            }
         } catch (SQLException e) {
             throw new ServletException("Could not load the gallery", e);
         }
@@ -30,8 +33,8 @@ public class GalleryServlet extends HttpServlet {
         request.setAttribute("domain", domain);
         request.getRequestDispatcher("/WEB-INF/gallery.jsp").forward(request, response);
     }
-
-    private String clean(String value) {
-        return value == null ? "" : value.trim();
-    }
+        private String clean(String value) {
+            return value == null ? "" : value.trim();
+        }
 }
+

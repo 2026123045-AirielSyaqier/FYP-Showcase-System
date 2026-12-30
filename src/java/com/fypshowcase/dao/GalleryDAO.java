@@ -14,7 +14,7 @@ import java.util.Map;
 public class GalleryDAO {
 
     private static final String SELECT_PUBLISHED
-            = "SELECT p.project_id, p.title, p.description, p.view_count, d.domain_name "
+            = "SELECT p.project_id, p.title, p.description, p.view_count, d.domain_name, p.created_at "
             + "FROM project p JOIN tech_domain d ON p.domain_id = d.domain_id "
             + "WHERE p.status = 'PUBLISHED' ";
 
@@ -100,6 +100,7 @@ public class GalleryDAO {
                 p.setDescription(rs.getString("description"));
                 p.setViewCount(rs.getInt("view_count"));
                 p.setDomainName(rs.getString("domain_name"));
+                p.setCreatedAt(rs.getTimestamp("created_at"));
                 projects.add(p);
             }
         }

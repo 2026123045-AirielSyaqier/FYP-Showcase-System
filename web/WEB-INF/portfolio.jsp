@@ -1,5 +1,6 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -46,7 +47,8 @@
 
   <h2>My Projects</h2>
   <table>
-    <tr><th>Title</th><th>Domain</th><th>Status</th><th>Action</th></tr>
+    <tr><th>Title</th><th>Domain</th><th>Uploaded</th><th>Status</th><th>Action</th></tr>
+    <td><fmt:formatDate value="${p.createdAt}" pattern="d MMM yyyy"/></td>
     <c:forEach var="p" items="${projects}">
       <tr>
         <td><a href="${pageContext.request.contextPath}/project?id=${p.projectId}"><c:out value="${p.title}"/></a></td>
@@ -71,7 +73,7 @@
       </tr>
     </c:forEach>
     <c:if test="${empty projects}">
-      <tr><td colspan="4">You have no projects yet. Submit your first one above.</td></tr>
+      <tr><td colspan="5">You have no projects yet. Submit your first one above.</td></tr>
     </c:if>
   </table>
   <div class="note">Students can only delete their own projects while the status is PENDING.</div>

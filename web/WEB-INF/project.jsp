@@ -47,6 +47,8 @@
       <input type="text" id="company" name="company" maxlength="100" required>
       <label for="email">Contact email</label>
       <input type="email" id="email" name="email" maxlength="100" required>
+      <label for="sector">Industry sector</label>
+      <input type="text" id="sector" name="sector" maxlength="100" required>
       <button type="submit" name="type" value="BOOKMARK">Bookmark</button>
       <button type="submit" name="type" value="CONTACT">I'm interested</button>
     </form>
@@ -70,7 +72,8 @@
   <c:if test="${showBreakdown && not empty grades}">
     <h2>Grade breakdown</h2>
     <table>
-      <tr><th>Lecturer</th><th>Prototype /100<br>(weight 40%)</th><th>Report /100<br>(weight 30%)</th><th>Presentation /100<br>(weight 30%)</th><th>Final /100</th><th>Comments</th></tr>
+      <tr><th>Lecturer</th><th>Prototype /100<br>(weight 40%)</th><th>Report /100<br>(weight 30%)</th><th>Presentation /100<br>(weight 30%)</th><th>Final /100</th><th>Comments</th><th>Graded on</th></tr>
+      <td><fmt:formatDate value="${g.gradedAt}" pattern="d MMM yyyy"/></td>
       <c:forEach var="g" items="${grades}">
         <tr>
           <td><c:out value="${g.lecturerName}"/></td>

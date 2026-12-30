@@ -27,6 +27,7 @@ public class AccountServlet extends HttpServlet {
             request.setAttribute("name", rs.getString("full_name"));
             request.setAttribute("email", rs.getString("email"));
             request.setAttribute("role", rs.getString("role"));
+            request.setAttribute("since", rs.getTimestamp("created_at"));
             request.setAttribute("number", "STUDENT".equals(rs.getString("role"))
                     ? rs.getString("matric_no") : rs.getString("staff_no"));
         } catch (SQLException e) {

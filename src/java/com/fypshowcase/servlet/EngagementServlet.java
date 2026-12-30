@@ -65,6 +65,15 @@ public class EngagementServlet extends HttpServlet {
                     partnerId = keys.getInt(1);
                 }
             }
+            String sector = String.valueOf(request.getParameter("sector")).trim();
+            if (!sector.isEmpty() && sector.length() <= 100) {
+                try (PreparedStatement ps = con.prepareStatement(
+                        "UPDATE industry_partner SET industry_sector = ? WHERE partner_id = ?")) {
+                    ps.setString(1, sector);
+                    ps.setInt(2, partnerId);
+                    ps.executeUpdate();
+                }
+            }
             record(partnerId, id, type);
             request.getSession().setAttribute("partnerId", partnerId);
             request.getSession().setAttribute("flash",

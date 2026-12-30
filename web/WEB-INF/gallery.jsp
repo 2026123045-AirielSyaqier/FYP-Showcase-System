@@ -1,5 +1,6 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,6 +28,12 @@
     <button type="submit">Search</button>
     <a class="btn" href="${pageContext.request.contextPath}/gallery">Clear</a>
   </form>
+  
+  <c:forEach var="d" items="${domainList}">
+    <c:if test="${empty domain || d.domain_name == domain}">
+      <p><span class="tag"><c:out value="${d.domain_name}"/></span> <c:out value="${d.description}"/></p>
+    </c:if>
+  </c:forEach>
 
   <p>${projects.size()} project(s) found.</p>
   <div class="grid">
@@ -37,6 +44,7 @@
         <span class="tag"><c:out value="${p.domainName}"/></span>
         <p><c:out value="${p.description}"/></p>
         <p>Views: ${p.viewCount}</p>
+        <p>Uploaded: <fmt:formatDate value="${p.createdAt}" pattern="d MMM yyyy"/></p>
         <a class="btn" href="${pageContext.request.contextPath}/project?id=${p.projectId}">View</a>
       </div>
     </c:forEach>
