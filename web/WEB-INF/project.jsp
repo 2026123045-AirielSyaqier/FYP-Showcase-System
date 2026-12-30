@@ -72,18 +72,18 @@
   <c:if test="${showBreakdown && not empty grades}">
     <h2>Grade breakdown</h2>
     <table>
-      <tr><th>Lecturer</th><th>Prototype /100<br>(weight 40%)</th><th>Report /100<br>(weight 30%)</th><th>Presentation /100<br>(weight 30%)</th><th>Final /100</th><th>Comments</th><th>Graded on</th></tr>
-      <td><fmt:formatDate value="${g.gradedAt}" pattern="d MMM yyyy"/></td>
-      <c:forEach var="g" items="${grades}">
-        <tr>
-          <td><c:out value="${g.lecturerName}"/></td>
-          <td>${g.prototypeScore}</td>
-          <td>${g.reportScore}</td>
-          <td>${g.presentationScore}</td>
-          <td><strong>${g.finalScore}</strong></td>
-          <td><c:out value="${g.comments}"/></td>
-        </tr>
-      </c:forEach>
+        <tr><th>Lecturer</th><th>Prototype /100<br>(weight 40%)</th><th>Report /100<br>(weight 30%)</th><th>Presentation /100<br>(weight 30%)</th><th>Final /100</th><th>Comments</th><th>Graded on</th></tr>
+            <c:forEach var="g" items="${grades}">
+              <tr>
+                <td><c:out value="${g.lecturerName}"/></td>
+                <td>${g.prototypeScore}</td>
+                <td>${g.reportScore}</td>
+                <td>${g.presentationScore}</td>
+                <td><strong>${g.finalScore}</strong></td>
+                <td><c:out value="${g.comments}"/></td>
+                <td><fmt:formatDate value="${g.gradedAt}" pattern="d MMM yyyy"/></td>
+              </tr>
+            </c:forEach>
     </table>
   </c:if>
 
@@ -91,5 +91,6 @@
     <p><a class="btn" href="${pageContext.request.contextPath}/lecturer/grade?id=${project.projectId}">Grade this project</a></p>
   </c:if>
 </main>
+<%@include file="/WEB-INF/jspf/footer.jspf"%>
 </body>
 </html>

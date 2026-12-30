@@ -1,0 +1,10 @@
+<footer class="site-footer">
+  <div>
+    <strong>FYP-Showcase</strong>
+    <p>&copy; 2026 Final Year Project &amp; Innovation Repository</p>
+  </div>
+  <nav>
+    <a href="${pageContext.request.contextPath}/home">Home</a>
+    <a href="${pageContext.request.contextPath}/gallery">Gallery</a>
+  </nav>
+</footer>

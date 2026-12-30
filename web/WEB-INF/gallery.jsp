@@ -11,40 +11,49 @@
 </head>
 <body>
 <%@include file="/WEB-INF/jspf/header.jspf"%>
-<main>
+<main class="gallery-page">
   <a class="back" href="${pageContext.request.contextPath}/home">&larr; Back to home</a><br>
   <span class="role guest">Guest</span>
   <h1>Project Gallery</h1>
-  <form class="card" action="${pageContext.request.contextPath}/gallery" method="get">
-    <label for="q">Search</label>
-    <input type="text" id="q" name="q" value="<c:out value='${q}'/>" placeholder="Search projects by title or keyword...">
-    <label for="domain">Filter by technology domain</label>
-    <select id="domain" name="domain">
-      <option value="">All</option>
-      <c:forEach var="d" items="${domains}">
-        <option value="<c:out value='${d}'/>" ${d == domain ? 'selected' : ''}><c:out value="${d}"/></option>
-      </c:forEach>
-    </select>
+
+  <form class="card filter-bar" action="${pageContext.request.contextPath}/gallery" method="get">
+    <div>
+      <label for="q">Search</label>
+      <input type="text" id="q" name="q" value="<c:out value='${q}'/>" placeholder="Title or keyword...">
+    </div>
+    <div>
+      <label for="domain">Technology domain</label>
+      <select id="domain" name="domain">
+        <option value="">All</option>
+        <c:forEach var="d" items="${domains}">
+          <option value="<c:out value='${d}'/>" ${d == domain ? 'selected' : ''}><c:out value="${d}"/></option>
+        </c:forEach>
+      </select>
+    </div>
     <button type="submit">Search</button>
     <a class="btn" href="${pageContext.request.contextPath}/gallery">Clear</a>
   </form>
-  
-  <c:forEach var="d" items="${domainList}">
-    <c:if test="${empty domain || d.domain_name == domain}">
-      <p><span class="tag"><c:out value="${d.domain_name}"/></span> <c:out value="${d.description}"/></p>
-    </c:if>
-  </c:forEach>
+
+  <div class="domain-grid">
+    <c:forEach var="d" items="${domainList}">
+      <c:url var="link" value="/gallery">
+        <c:param name="domain" value="${d.domain_name}"/>
+      </c:url>
+      <a class="card domain-card ${d.domain_name == domain ? 'selected' : ''}" href="${link}">
+        <strong><c:out value="${d.domain_name}"/></strong>
+        <span><c:out value="${d.description}"/></span>
+      </a>
+    </c:forEach>
+  </div>
 
   <p>${projects.size()} project(s) found.</p>
   <div class="grid">
     <c:forEach var="p" items="${projects}">
-      <div class="card">
-        <div class="thumb">Screenshot</div>
+      <div class="card project-card">
+        <div class="thumb cover"><c:out value="${p.domainName}"/></div>
         <h3><c:out value="${p.title}"/></h3>
-        <span class="tag"><c:out value="${p.domainName}"/></span>
         <p><c:out value="${p.description}"/></p>
-        <p>Views: ${p.viewCount}</p>
-        <p>Uploaded: <fmt:formatDate value="${p.createdAt}" pattern="d MMM yyyy"/></p>
+        <p class="meta">${p.viewCount} views &middot; <fmt:formatDate value="${p.createdAt}" pattern="d MMM yyyy"/></p>
         <a class="btn" href="${pageContext.request.contextPath}/project?id=${p.projectId}">View</a>
       </div>
     </c:forEach>
@@ -53,5 +62,6 @@
     <p>No projects match your search.</p>
   </c:if>
 </main>
+<%@include file="/WEB-INF/jspf/footer.jspf"%>
 </body>
 </html>

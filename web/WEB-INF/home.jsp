@@ -16,7 +16,7 @@
     <h1>Where Final Year Projects Meet Industry</h1>
     <p>Discover innovative projects from our final-year students, pitched to lecturers and industry partners.</p>
     <form class="hero-search" action="${pageContext.request.contextPath}/gallery" method="get">
-      <input type="text" name="q" placeholder="Search projects by title or keyword...">
+      <input type="text" name="q" placeholder="Search projects by title or keyword..." style="color:#1c2533; -webkit-text-fill-color:#1c2533;">
       <button type="submit">Search</button>
     </form>
     <div class="hero-links">
@@ -71,8 +71,6 @@
   </div>
 </main>
 
-<footer>
-  <p>&copy; 2026 FYP-Showcase: Final Year Project &amp; Innovation Repository</p>
-</footer>
+<%@include file="/WEB-INF/jspf/footer.jspf"%>
 </body>
 </html>

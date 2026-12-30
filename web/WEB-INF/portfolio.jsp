@@ -78,5 +78,6 @@
   </table>
   <div class="note">Students can only delete their own projects while the status is PENDING.</div>
 </main>
+    <%@include file="/WEB-INF/jspf/footer.jspf"%>
 </body>
 </html>

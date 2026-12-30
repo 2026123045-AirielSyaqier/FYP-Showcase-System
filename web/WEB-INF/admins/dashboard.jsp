@@ -131,6 +131,6 @@
         </section>
         <%@ include file="/WEB-INF/jspf/extras-bottom.jspf" %>
     </main>
-
+    <%@include file="/WEB-INF/jspf/footer.jspf"%>
 </body>
 </html>

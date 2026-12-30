@@ -1,6 +1,7 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 <%@taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
+<%@taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,19 +12,39 @@
 </head>
 <body>
 <%@include file="/WEB-INF/jspf/header.jspf"%>
-<main style="max-width: 420px;">
+<main class="account-page">
   <a class="back" href="${pageContext.request.contextPath}/home">&larr; Back to home</a>
-  <h1>My Account</h1>
-  <form class="card" action="${pageContext.request.contextPath}/account" method="post">
-    <p><strong>Role:</strong> ${role}<br><strong>ID number:</strong> <c:out value="${empty number ? '-' : number}"/></p>
-    <p><strong>Member since:</strong> <fmt:formatDate value="${since}" pattern="d MMM yyyy"/></p>
-    <label>Full name</label><input type="text" name="fullName" maxlength="100" required value="<c:out value='${name}'/>">
-    <label>Email</label><input type="email" name="email" maxlength="100" required value="<c:out value='${email}'/>">
-    <label>New password (leave blank to keep it)</label><input type="password" name="password">
-    <label>Confirm new password</label><input type="password" name="confirm">
-    <label>Current password (required to save)</label><input type="password" name="current" required>
-    <button type="submit">Save changes</button>
+  <div class="card profile">
+    <div class="avatar"><c:out value="${fn:toUpperCase(fn:substring(name, 0, 1))}"/></div>
+    <div>
+      <h1><c:out value="${name}"/></h1>
+      <p>${role} &middot; ID <c:out value="${empty number ? '-' : number}"/> &middot; Member since <fmt:formatDate value="${since}" pattern="d MMM yyyy"/></p>
+    </div>
+  </div>
+  <form action="${pageContext.request.contextPath}/account" method="post">
+    <div class="account-grid">
+      <div class="card">
+        <h2>Profile</h2>
+        <label for="fullName">Full name</label>
+        <input type="text" id="fullName" name="fullName" maxlength="100" required value="<c:out value='${name}'/>">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" maxlength="100" required value="<c:out value='${email}'/>">
+      </div>
+      <div class="card">
+        <h2>Password</h2>
+        <label for="password">New password (optional)</label>
+        <input type="password" id="password" name="password">
+        <label for="confirm">Confirm new password</label>
+        <input type="password" id="confirm" name="confirm">
+      </div>
+    </div>
+    <div class="card" style="margin-top: 16px;">
+      <label for="current">Current password (required to save)</label>
+      <input type="password" id="current" name="current" required>
+      <button type="submit">Save changes</button>
+    </div>
   </form>
 </main>
+    <%@include file="/WEB-INF/jspf/footer.jspf"%>
 </body>
 </html>

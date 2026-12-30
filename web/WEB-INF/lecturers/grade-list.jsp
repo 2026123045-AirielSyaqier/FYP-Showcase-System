@@ -55,5 +55,6 @@
   </table>
   <div class="note">You can only edit or delete your own grades. Other lecturers' grades stay unchanged.</div>
 </main>
+  <%@include file="/WEB-INF/jspf/footer.jspf"%>
 </body>
 </html>

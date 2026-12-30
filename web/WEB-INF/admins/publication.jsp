@@ -40,7 +40,7 @@
         <td>
           <div class="action-group">
             <button type="submit" form="form-${p.projectId}" name="action" value="update">Update</button>
-            <button type="submit" form="form-${p.projectId}" name="action" value="delete"
+            <button type="submit" class="danger" form="form-${p.projectId}" name="action" value="delete"
                     onclick="return confirm('Are you sure you want to delete this project?');">Delete</button>
           </div>
         </td>
@@ -48,5 +48,6 @@
     </c:forEach>
   </table>
 </div>
+  <%@include file="/WEB-INF/jspf/footer.jspf"%>
 </body>
 </html>
