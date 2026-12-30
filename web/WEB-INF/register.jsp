@@ -28,6 +28,7 @@
     <input type="password" id="password" name="password" minlength="8" required>
     <label for="confirm">Confirm password</label>
     <input type="password" id="confirm" name="confirm" minlength="8" required>
+    <label><input type="checkbox" style="width:auto"onchange="var on=this.checked; this.form.querySelectorAll('[name=password],[name=confirm]').forEach(function(f){f.type=on?'text':'password';});"> Show password</label>
     <button type="submit">Register</button>
   </form>
 </main>

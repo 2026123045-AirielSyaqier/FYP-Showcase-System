@@ -108,7 +108,9 @@ public class PortfolioServlet extends HttpServlet {
             Integer editId = ProjectDetailServlet.parseId(request.getParameter(
                     "GET".equals(request.getMethod()) ? "edit" : "editId"));
             if (editId != null) {
-                request.setAttribute("edit", dao.findPending(editId, studentId));
+                Object edit = dao.findPending(editId, studentId);
+                request.setAttribute("edit", edit);
+                request.setAttribute("hasReport", edit != null && Files.exists(UPLOADS.resolve(editId + ".pdf")));
             }
             request.setAttribute("domains", dao.findDomains());
             request.setAttribute("projects", dao.findByStudent(studentId));

@@ -260,3 +260,10 @@ main.grade-page { max-width: 780px; }
 @media (max-width: 600px) {
   .grade-page form.card { display: block; }
 }
+
+button.danger, button.danger:hover { background: #a3303f; }
+
+@media (max-width: 700px) {
+  table { display: block; overflow-x: auto; }
+  header.topbar { position: static; justify-content: center; }
+}

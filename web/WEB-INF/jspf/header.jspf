@@ -16,6 +16,9 @@
       <a class="${path == '/admin/publication' ? 'active' : ''}" href="${base}/admin/publication">Publication</a>
       <a href="${pageContext.request.contextPath}/admin/users">Lecturers</a>
     </c:if>
+    <c:if test="${not empty sessionScope.userId}">
+        <a class="${path == '/account' ? 'active' : ''}" href="${base}/account">My Account</a>
+    </c:if>
     <c:choose>
       <c:when test="${empty sessionScope.userId}">
         <a class="cta" href="${base}/login">Login</a>

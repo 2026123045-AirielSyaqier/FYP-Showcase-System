@@ -34,9 +34,13 @@
     <input type="text" id="demoUrl" name="demoUrl" placeholder="https://" value="<c:out value='${not empty error ? param.demoUrl : edit.demoUrl}'/>">
     <label for="githubUrl">GitHub URL</label>
     <input type="text" id="githubUrl" name="githubUrl" placeholder="https://github.com/..." value="<c:out value='${not empty error ? param.githubUrl : edit.githubUrl}'/>">
-    <label for="report">Screenshots / Report (PDF, up to 10 MB)</label>
+    <label for="report">File / Report (PDF, up to 10 MB)</label>
     <input type="file" id="report" name="report" accept=".pdf">
+    <c:if test="${hasReport}"><p>Report attached. Choose a file only to replace it.</p></c:if>
     <button type="submit">${empty edit ? 'Submit Portfolio' : 'Save changes'}</button>
+    <c:if test="${not empty edit}">
+        <a class="btn" href="${pageContext.request.contextPath}/student/portfolio">Cancel</a>
+    </c:if>
   </form>
   <div class="note">Saved projects start as PENDING until the admin publishes them.</div>
 
@@ -55,7 +59,7 @@
                     onsubmit="return confirm('Delete this project?');">
                 <input type="hidden" name="action" value="delete">
                 <input type="hidden" name="projectId" value="${p.projectId}">
-                <button type="submit">Delete</button>
+                <button type="submit" class="danger">Delete</button>
                 <a class="btn" style="margin: 0 0 0 6px;" href="${pageContext.request.contextPath}/student/portfolio?edit=${p.projectId}">Edit</a>
               </form>
             </c:when>

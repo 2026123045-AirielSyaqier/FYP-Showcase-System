@@ -28,6 +28,7 @@
     <input type="email" id="email" name="email" value="<c:out value='${email}'/>" required autofocus>
     <label for="password">Password</label>
     <input type="password" id="password" name="password" required>
+    <label><input type="checkbox" style="width:auto"onchange="var on=this.checked; this.form.querySelectorAll('[name=password],[name=confirm]').forEach(function(f){f.type=on?'text':'password';});"> Show password</label>
     <button type="submit">Log in</button>
   </form>
     <p>New student? <a href="${pageContext.request.contextPath}/register">Create an account</a></p>
