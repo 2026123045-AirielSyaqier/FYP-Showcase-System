@@ -11,7 +11,6 @@ import java.util.Map;
 
 public class UserDAO {
 
-    /** Returns userId, fullName and role, or null if the email or password is wrong. */
     public Map<String, Object> login(String email, String password) throws SQLException {
         String sql = "SELECT user_id, full_name, role, password FROM app_user WHERE LOWER(email) = ?";
         try (Connection con = DBConnection.getConnection();
@@ -26,7 +25,6 @@ public class UserDAO {
                 user.put("fullName", rs.getString("full_name"));
                 user.put("role", rs.getString("role"));
 
-                // Replace a plain-text password with a hash after a successful login.
                 if (!PasswordUtil.isHashed(rs.getString("password"))) {
                     try (PreparedStatement update = con.prepareStatement(
                             "UPDATE app_user SET password = ? WHERE user_id = ?")) {
@@ -37,6 +35,26 @@ public class UserDAO {
                 }
                 return user;
             }
+        }
+    }
+    
+    public boolean registerStudent(String name, String matricNo, String email, String password)
+            throws SQLException {
+        String sql = "INSERT INTO app_user (full_name, email, password, role, matric_no) "
+                + "VALUES (?, ?, ?, 'STUDENT', ?)";
+        try (Connection con = DBConnection.getConnection();
+                PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, name);
+            ps.setString(2, email.toLowerCase());
+            ps.setString(3, PasswordUtil.hash(password));
+            ps.setString(4, matricNo);
+            ps.executeUpdate();
+            return true;
+        } catch (SQLException e) {
+            if ("23505".equals(e.getSQLState())) { // duplicate email
+                return false;
+            }
+            throw e;
         }
     }
 }

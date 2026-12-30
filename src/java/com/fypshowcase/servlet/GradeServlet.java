@@ -14,12 +14,6 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
-/**
- * Lecturer grading.
- * GET  /lecturer/grade        - list of all projects with this lecturer's score
- * GET  /lecturer/grade?id=N   - grading form for one project
- * POST /lecturer/grade        - action=save (insert or update own grade) or action=delete
- */
 @WebServlet(name = "GradeServlet", urlPatterns = {"/lecturer/grade"})
 public class GradeServlet extends HttpServlet {
 
@@ -122,7 +116,6 @@ public class GradeServlet extends HttpServlet {
         return (Integer) session.getAttribute("userId");
     }
 
-    /** A one-time message shown after a redirect (Post/Redirect/Get). */
     private void setFlash(HttpServletRequest request, String message) {
         request.getSession().setAttribute("gradeFlash", message);
     }

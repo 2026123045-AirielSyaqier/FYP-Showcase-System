@@ -74,7 +74,6 @@ public class Project {
         this.status = status;
     }
 
-    // Aleef: extra PROJECT columns for the project detail page
     private int studentId;
     private int domainId;
     private String demoUrl;

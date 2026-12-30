@@ -30,6 +30,10 @@
     <input type="password" id="password" name="password" required>
     <button type="submit">Log in</button>
   </form>
+    <p>New student? <a href="${pageContext.request.contextPath}/register">Create an account</a></p>
+  <c:if test="${param.registered == '1'}">
+    <p class="note" role="status">Account created. You can log in now.</p>
+  </c:if>
   <p>Just browsing? <a href="${pageContext.request.contextPath}/gallery">View the gallery</a>. No account needed.</p>
 </main>
 </body>

@@ -11,7 +11,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Read-only queries for the home page and gallery. Only PUBLISHED projects are public. */
 public class GalleryDAO {
 
     private static final String SELECT_PUBLISHED
@@ -19,7 +18,6 @@ public class GalleryDAO {
             + "FROM project p JOIN tech_domain d ON p.domain_id = d.domain_id "
             + "WHERE p.status = 'PUBLISHED' ";
 
-    /** Searches title and description. An empty keyword or domain means no filter. */
     public List<Project> search(String keyword, String domain) throws SQLException {
         StringBuilder sql = new StringBuilder(SELECT_PUBLISHED);
         List<String> values = new ArrayList<>();
@@ -27,7 +25,7 @@ public class GalleryDAO {
         if (!keyword.isEmpty()) {
             sql.append("AND (LOWER(p.title) LIKE ? ESCAPE '!' ")
                .append("OR LOWER(p.description) LIKE ? ESCAPE '!') ");
-            // Treat % and _ typed by the user as normal characters.
+            
             String pattern = "%" + keyword.toLowerCase()
                     .replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%";
             values.add(pattern);

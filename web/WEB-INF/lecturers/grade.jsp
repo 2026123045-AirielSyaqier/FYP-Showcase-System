@@ -23,7 +23,6 @@
     <p class="note" role="alert"><c:out value="${error}"/></p>
   </c:if>
 
-  <%-- After a failed save, show what the lecturer typed; otherwise show their saved grade. --%>
   <c:set var="proto" value="${not empty error ? param.prototypeScore : myGrade.prototypeScore}"/>
   <c:set var="rep" value="${not empty error ? param.reportScore : myGrade.reportScore}"/>
   <c:set var="pres" value="${not empty error ? param.presentationScore : myGrade.presentationScore}"/>

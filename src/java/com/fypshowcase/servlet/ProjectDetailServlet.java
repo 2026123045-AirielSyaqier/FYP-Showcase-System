@@ -16,11 +16,6 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
-/**
- * /project?id=N - full project page.
- * Guests and industry partners only see PUBLISHED projects. Lecturers and the admin see
- * every project; a student also sees their own unpublished ones.
- */
 @WebServlet(name = "ProjectDetailServlet", urlPatterns = {"/project"})
 public class ProjectDetailServlet extends HttpServlet {
 
@@ -68,7 +63,6 @@ public class ProjectDetailServlet extends HttpServlet {
         request.getRequestDispatcher("/WEB-INF/project.jsp").forward(request, response);
     }
 
-    /** Counts one view per project per browser session, so refreshing does not inflate it. */
     @SuppressWarnings("unchecked")
     private boolean countFirstView(HttpServletRequest request, int projectId) {
         HttpSession session = request.getSession(true);

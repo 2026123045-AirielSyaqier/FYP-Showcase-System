@@ -10,10 +10,8 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Queries for the project detail page and the lecturer's grading list. */
 public class ProjectDAO {
 
-    /** One project with its domain and student name, or null if the id does not exist. */
     public Project findById(int projectId) throws SQLException {
         String sql = "SELECT p.project_id, p.student_id, p.domain_id, p.title, p.description, "
                 + "p.demo_url, p.github_url, p.status, p.view_count, p.created_at, "
@@ -56,10 +54,6 @@ public class ProjectDAO {
         }
     }
 
-    /**
-     * Every project for the lecturer's grading list. finalScore holds this lecturer's
-     * own final score, or -1 if they have not graded it yet (same rule as the admin page).
-     */
     public List<Project> findAllForLecturer(int lecturerId) throws SQLException {
         String sql = "SELECT p.project_id, p.title, p.status, d.domain_name, u.full_name, g.final_score "
                 + "FROM project p "

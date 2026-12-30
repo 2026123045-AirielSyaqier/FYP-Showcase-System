@@ -1,4 +1,4 @@
-package com.fypshowcase.servlet; // Change to match your project's servlet package
+package com.fypshowcase.servlet;
 
 import java.io.IOException;
 import java.sql.Connection;
@@ -11,7 +11,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-// If using Tomcat 10+ / GlassFish 7+, change javax.servlet.* to jakarta.servlet.*
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -21,8 +20,6 @@ import javax.servlet.http.HttpServletResponse;
 @WebServlet(name = "DashboardServlet", urlPatterns = {"/admin/dashboard"})
 public class DashboardServlet extends HttpServlet {
 
-    // Match these to your NetBeans Services > Databases > fypshowcase connection properties
-    // (Or replace getConnection() with your team's DBConnection.getConnection() helper)
     private static final String DB_URL  = "jdbc:derby://localhost:1527/fypshowcase";
     private static final String DB_USER = "app";
     private static final String DB_PASS = "app";
@@ -88,7 +85,6 @@ public class DashboardServlet extends HttpServlet {
 
         try (Connection conn = getConnection()) {
 
-            // 1. KPI: Published Projects & Total Views
             try (PreparedStatement ps = conn.prepareStatement(sqlKpiProjects);
                  ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
@@ -97,7 +93,6 @@ public class DashboardServlet extends HttpServlet {
                 }
             }
 
-            // 2. KPI: Industry Partners Engaged
             try (PreparedStatement ps = conn.prepareStatement(sqlKpiPartners);
                  ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
@@ -105,7 +100,6 @@ public class DashboardServlet extends HttpServlet {
                 }
             }
 
-            // 3. Most Viewed Projects
             int maxViews = 0;
             try (PreparedStatement ps = conn.prepareStatement(sqlMostViewed);
                  ResultSet rs = ps.executeQuery()) {
@@ -126,7 +120,6 @@ public class DashboardServlet extends HttpServlet {
                 row.put("percent", percent);
             }
 
-            // 4. Projects by Technology Domain
             int maxDomainCount = 0;
             try (PreparedStatement ps = conn.prepareStatement(sqlDomains);
                  ResultSet rs = ps.executeQuery()) {
@@ -147,7 +140,6 @@ public class DashboardServlet extends HttpServlet {
                 row.put("percent", percent);
             }
 
-            // 5. Industry Engagement Table
             try (PreparedStatement ps = conn.prepareStatement(sqlIndustry);
                  ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
@@ -172,7 +164,6 @@ public class DashboardServlet extends HttpServlet {
         request.setAttribute("domainStats", domainStats);
         request.setAttribute("industryEngagements", industryEngagements);
 
-        // Update path if dashboard.jsp is inside a subfolder (e.g., /WEB-INF/dashboard.jsp)
         request.getRequestDispatcher("/WEB-INF/admins/dashboard.jsp").forward(request, response);
     }
 }

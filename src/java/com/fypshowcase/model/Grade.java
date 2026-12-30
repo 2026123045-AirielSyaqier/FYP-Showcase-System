@@ -3,7 +3,6 @@ package com.fypshowcase.model;
 import java.math.BigDecimal;
 import java.sql.Timestamp;
 
-/** One row of the GRADE table: one lecturer's marks for one project. */
 public class Grade {
 
     private int gradeId;

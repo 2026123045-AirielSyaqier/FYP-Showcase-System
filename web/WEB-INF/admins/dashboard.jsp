@@ -24,7 +24,6 @@
             </div>
         </c:if>
 
-        <!-- KPI Summary Cards -->
         <section class="kpi-grid">
             <div class="kpi-card">
                 <div class="kpi-value">
@@ -46,7 +45,6 @@
             </div>
         </section>
 
-        <!-- Most Viewed Projects -->
         <section class="card">
             <h2>Most Viewed Projects</h2>
             <c:choose>
@@ -71,7 +69,6 @@
             </c:choose>
         </section>
 
-        <!-- Projects by Technology Domain -->
         <section class="card">
             <h2>Projects by Technology Domain</h2>
             <c:choose>
@@ -96,7 +93,6 @@
             </c:choose>
         </section>
 
-        <!-- Industry Engagement Table -->
         <section class="card">
             <h2>Industry Engagement</h2>
             <c:choose>

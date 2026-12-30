@@ -12,7 +12,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** GRADE table. Each lecturer has at most one grade per project (UNIQUE project_id, lecturer_id). */
 public class GradeDAO {
 
     private static final String SELECT_GRADE
@@ -35,7 +34,6 @@ public class GradeDAO {
         return grades;
     }
 
-    /** This lecturer's grade for the project, or null if they have not graded it. */
     public Grade find(int projectId, int lecturerId) throws SQLException {
         String sql = SELECT_GRADE + "WHERE g.project_id = ? AND g.lecturer_id = ?";
         try (Connection con = DBConnection.getConnection();
@@ -48,10 +46,6 @@ public class GradeDAO {
         }
     }
 
-    /**
-     * Saves the lecturer's marks. Updates their existing grade, or inserts one if they
-     * have none yet (Derby 10.10 has no MERGE). final_score is always calculated here.
-     */
     public void save(int projectId, int lecturerId, BigDecimal prototype, BigDecimal report,
             BigDecimal presentation, String comments) throws SQLException {
         BigDecimal finalScore = ScoreCalculator.finalScore(prototype, report, presentation);
@@ -75,7 +69,6 @@ public class GradeDAO {
         }
     }
 
-    /** A lecturer can only delete their own grade. */
     public boolean delete(int projectId, int lecturerId) throws SQLException {
         String sql = "DELETE FROM grade WHERE project_id = ? AND lecturer_id = ?";
         try (Connection con = DBConnection.getConnection();
@@ -86,7 +79,6 @@ public class GradeDAO {
         }
     }
 
-    /** The project's final FYP score: the average of all lecturers' final scores, or null if ungraded. */
     public static BigDecimal average(List<Grade> grades) {
         if (grades.isEmpty()) {
             return null;

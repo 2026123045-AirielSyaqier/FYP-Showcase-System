@@ -36,9 +36,11 @@ public class LoginServlet extends HttpServlet {
             throw new ServletException("Could not log in", e);
         }
 
-        if (user == null) {
-            request.setAttribute("error", "Wrong email or password. Please try again.");
+        String role = request.getParameter("role");
+        if (user == null || !user.get("role").equals(role)) {
+            request.setAttribute("error", "Wrong email, password or role. Please try again.");
             request.setAttribute("email", email);
+            request.setAttribute("role", role);
             doGet(request, response);
             return;
         }
