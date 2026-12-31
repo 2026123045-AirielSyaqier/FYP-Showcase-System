@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="${pageContext.request.contextPath}/css/modern.css?v=3">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/modern.css?v=4">
 <c:set var="path" value="${empty requestScope['javax.servlet.forward.servlet_path'] ? pageContext.request.servletPath : requestScope['javax.servlet.forward.servlet_path']}"/>
 <c:set var="base" value="${pageContext.request.contextPath}"/>
 <header class="topbar">
@@ -31,6 +31,6 @@
   </nav>
 </header>
 <c:if test="${not empty sessionScope.flash}">
-  <p class="note" role="status" style="max-width: 1000px; margin: 14px auto;"><c:out value="${sessionScope.flash}"/></p>
+   <p class="note flash" role="status"><c:out value="${sessionScope.flash}"/></p>
   <c:remove var="flash" scope="session"/>
 </c:if>

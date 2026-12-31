@@ -70,3 +70,6 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
 body > main { width: 100%; margin-bottom: 40px; }
 body > .container, body > .note { width: calc(100% - 32px); }
 body > footer.site-footer { margin-top: auto; flex-shrink: 0; }
+
+/* ===== Action message ===== */
+.note.flash { max-width: 700px; margin: 18px auto; padding: 18px 24px; font-size: 18px; font-weight: bold; text-align: center; color: #1f3a5f; background: #fff; border: 2px solid #26764a; border-radius: 16px; box-shadow: 0 10px 30px rgba(31, 58, 95, .2); }

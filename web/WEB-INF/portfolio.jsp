@@ -46,13 +46,13 @@
   <div class="note">Saved projects start as PENDING until the admin publishes them.</div>
 
   <h2>My Projects</h2>
-  <table>
+    <table>
     <tr><th>Title</th><th>Domain</th><th>Uploaded</th><th>Status</th><th>Action</th></tr>
-    <td><fmt:formatDate value="${p.createdAt}" pattern="d MMM yyyy"/></td>
     <c:forEach var="p" items="${projects}">
       <tr>
         <td><a href="${pageContext.request.contextPath}/project?id=${p.projectId}"><c:out value="${p.title}"/></a></td>
         <td><c:out value="${p.domainName}"/></td>
+        <td><fmt:formatDate value="${p.createdAt}" pattern="d MMM yyyy"/></td>
         <td>${p.status}</td>
         <td>
           <c:choose>
@@ -66,7 +66,7 @@
               </form>
             </c:when>
             <c:otherwise>
-              <button disabled style="opacity: .5; cursor: not-allowed;" title="Only pending projects can be deleted">Locked</button>
+              <button disabled title="Only pending projects can be changed">Locked</button>
             </c:otherwise>
           </c:choose>
         </td>
