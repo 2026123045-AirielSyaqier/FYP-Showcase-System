@@ -50,7 +50,7 @@
   <div class="grid">
     <c:forEach var="p" items="${projects}">
       <div class="card project-card">
-        <div class="thumb cover"><c:out value="${p.domainName}"/></div>
+        <div class="thumb cover"><c:out value="${p.domainName}"/><img src="${pageContext.request.contextPath}/cover?id=${p.projectId}" alt="" onerror="this.remove()"></div>
         <h3><c:out value="${p.title}"/></h3>
         <p><c:out value="${p.description}"/></p>
         <p class="meta">${p.viewCount} views &middot; <fmt:formatDate value="${p.createdAt}" pattern="d MMM yyyy"/></p>

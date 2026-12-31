@@ -82,6 +82,7 @@ public class PublicationServlet extends HttpServlet {
                     ps.executeUpdate();
                 }
                 Files.deleteIfExists(Paths.get(System.getProperty("user.home"), "fyp-uploads", id + ".pdf"));
+                Files.deleteIfExists(Paths.get(System.getProperty("user.home"), "fyp-uploads", id + ".img"));
             }
         } catch (SQLException e) {
             throw new ServletException("Could not change the project", e);

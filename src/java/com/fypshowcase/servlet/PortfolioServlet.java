@@ -50,6 +50,7 @@ public class PortfolioServlet extends HttpServlet {
                 int projectId = Integer.parseInt(request.getParameter("projectId"));
                 if (dao.deletePending(projectId, studentId)) {
                     Files.deleteIfExists(UPLOADS.resolve(projectId + ".pdf"));
+                    Files.deleteIfExists(UPLOADS.resolve(projectId + ".img"));
                     request.getSession().setAttribute("flash", "Project deleted.");
                 }
             } else {
@@ -70,6 +71,19 @@ public class PortfolioServlet extends HttpServlet {
                 } else if (hasFile && !file.getSubmittedFileName().toLowerCase().endsWith(".pdf")) {
                     error = "The report must be a PDF file.";
                 }
+                
+                Part cover = request.getPart("cover");
+                boolean hasCover = cover != null && cover.getSize() > 0;
+                if (error == null && hasCover) {
+                    try (InputStream in = cover.getInputStream()) {
+                        if (cover.getSize() > 2 * 1024 * 1024
+                                || !cover.getSubmittedFileName().toLowerCase().matches(".*\\.(png|jpe?g)")
+                                || javax.imageio.ImageIO.read(in) == null) {
+                            error = "The cover must be a JPG or PNG image up to 2 MB.";
+                        }
+                    }
+                }
+                
                 if (error != null) {
                     request.setAttribute("error", error);
                     show(request, response, studentId);
@@ -88,6 +102,13 @@ public class PortfolioServlet extends HttpServlet {
                     return;
                 }
                 request.getSession().setAttribute("flash", editId == null ? "Project submitted." : "Project updated.");
+                if (hasCover) {
+                    Files.createDirectories(UPLOADS);
+                    try (InputStream in = cover.getInputStream()) {
+                        Files.copy(in, UPLOADS.resolve(projectId + ".img"), StandardCopyOption.REPLACE_EXISTING);
+                    }
+                }
+                
                 if (hasFile) {
                     Files.createDirectories(UPLOADS);
                     try (InputStream in = file.getInputStream()) {

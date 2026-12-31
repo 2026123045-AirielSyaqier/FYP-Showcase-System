@@ -36,7 +36,7 @@
   <div class="grid">
     <c:forEach var="p" items="${featured}">
       <div class="card">
-        <div class="thumb">Screenshot</div>
+        <div class="thumb cover"><c:out value="${p.domainName}"/><img src="${pageContext.request.contextPath}/cover?id=${p.projectId}" alt="" onerror="this.remove()"></div>
         <h3><c:out value="${p.title}"/></h3>
         <span class="tag"><c:out value="${p.domainName}"/></span>
         <p><c:out value="${p.description}"/></p>

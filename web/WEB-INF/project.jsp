@@ -20,7 +20,7 @@
   </c:if>
 
   <div class="card">
-    <div class="thumb">Screenshot</div>
+    <div class="thumb cover big"><c:out value="${project.domainName}"/><img src="${pageContext.request.contextPath}/cover?id=${project.projectId}" alt="" onerror="this.remove()"></div>
     <p><strong>Student:</strong> <c:out value="${project.fullName}"/></p>
     <p><strong>Submitted:</strong> <fmt:formatDate value="${project.createdAt}" pattern="d MMM yyyy"/></p>
     <p><strong>Views:</strong> ${project.viewCount}</p>

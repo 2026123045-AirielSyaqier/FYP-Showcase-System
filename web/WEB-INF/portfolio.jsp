@@ -35,6 +35,8 @@
     <input type="text" id="demoUrl" name="demoUrl" placeholder="https://" value="<c:out value='${not empty error ? param.demoUrl : edit.demoUrl}'/>">
     <label for="githubUrl">GitHub URL</label>
     <input type="text" id="githubUrl" name="githubUrl" placeholder="https://github.com/..." value="<c:out value='${not empty error ? param.githubUrl : edit.githubUrl}'/>">
+    <label for="cover">Cover image (JPG or PNG, up to 2 MB, optional)</label>
+    <input type="file" id="cover" name="cover" accept=".jpg,.jpeg,.png">
     <label for="report">File / Report (PDF, up to 10 MB)</label>
     <input type="file" id="report" name="report" accept=".pdf">
     <c:if test="${hasReport}"><p>Report attached. Choose a file only to replace it.</p></c:if>
