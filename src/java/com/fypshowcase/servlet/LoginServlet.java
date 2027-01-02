@@ -54,7 +54,10 @@ public class LoginServlet extends HttpServlet {
             session.setAttribute(entry.getKey(), entry.getValue());
         }
 
-               String next = "ADMIN".equals(user.get("role")) ? "/admin/publication"
+        if (new java.io.File(System.getProperty("user.home") + "/fyp-uploads/reset-" + user.get("userId")).exists()) {
+            session.setAttribute("flash", "Your password was reset by the admin. Please change it in My Account.");
+        }
+                String next = "ADMIN".equals(user.get("role")) ? "/admin/publication"
                 : "STUDENT".equals(user.get("role")) ? "/student/portfolio" : "/home";
         response.sendRedirect(request.getContextPath() + next);
     }

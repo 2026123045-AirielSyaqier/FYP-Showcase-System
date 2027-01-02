@@ -77,3 +77,15 @@ body > footer.site-footer { margin-top: auto; flex-shrink: 0; }
 .thumb.cover { position: relative; overflow: hidden; }
 .thumb.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .thumb.cover.big { height: 260px; }
+
+/* ===== Login ===== */
+main.login-page { max-width: 420px; }
+.login-card { padding: 28px; }
+.login-card h1 { margin: 0; text-align: center; }
+.login-card .sub { text-align: center; color: #45526a; font-size: 14px; }
+.login-options { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 14px; }
+.login-options label { display: flex; align-items: center; gap: 6px; margin: 0; font-weight: normal; }
+.login-options input { width: auto; margin: 0; }
+.login-card button { width: 100%; margin-top: 18px; }
+.login-links { margin-top: 20px; padding-top: 10px; border-top: 1px solid rgba(31, 58, 95, .15); text-align: center; font-size: 14px; }
+.login-card a { color: var(--navy); font-weight: bold; }

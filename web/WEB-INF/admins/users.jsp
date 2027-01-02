@@ -25,6 +25,16 @@
     <input type="password" id="password" name="password" required>
     <button type="submit">Create account</button>
   </form>
+      <h2>Reset a Password</h2>
+  <form class="card" action="${pageContext.request.contextPath}/admin/users" method="post"
+        onsubmit="return confirm('Reset the password for this account?');">
+    <input type="hidden" name="action" value="reset">
+    <label for="resetEmail">Student or lecturer email</label>
+    <input type="email" id="resetEmail" name="email" required>
+    <label for="resetPassword">Temporary password (at least 8 characters)</label>
+    <input type="password" id="resetPassword" name="password" minlength="8" required>
+    <button type="submit">Reset password</button>
+  </form>
 </main>
 <%@include file="/WEB-INF/jspf/footer.jspf"%>
 </body>

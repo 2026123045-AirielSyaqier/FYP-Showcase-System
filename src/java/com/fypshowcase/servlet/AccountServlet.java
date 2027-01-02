@@ -76,6 +76,9 @@ public class AccountServlet extends HttpServlet {
                     ps.setInt(4, userId);
                     ps.executeUpdate();
                     session.setAttribute("fullName", name);
+                    if (!password.isEmpty()) {
+                        new java.io.File(System.getProperty("user.home") + "/fyp-uploads/reset-" + userId).delete();
+                    }
                 }
             }
         } catch (SQLException e) {

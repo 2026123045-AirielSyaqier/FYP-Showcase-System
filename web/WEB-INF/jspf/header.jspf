@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="${pageContext.request.contextPath}/css/modern.css?v=4">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/modern.css?v=5">
 <c:set var="path" value="${empty requestScope['javax.servlet.forward.servlet_path'] ? pageContext.request.servletPath : requestScope['javax.servlet.forward.servlet_path']}"/>
 <c:set var="base" value="${pageContext.request.contextPath}"/>
 <header class="topbar">
